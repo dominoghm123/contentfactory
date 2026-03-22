@@ -4,7 +4,7 @@ import datetime as dt
 import json
 import os
 import re
-import subprocess
+import sys
 import time
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -12,13 +12,10 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 KEYWORDS_PATH = os.path.join(BASE_DIR, "keywords.md")
 RAW_DIR = os.path.join(os.path.dirname(__file__), "raw")
 
-MCPORTER_BIN = os.environ.get("MCPORTER_BIN", "/opt/homebrew/bin/mcporter")
-
-ENDPOINTS = {
-    "search": "xiaohongshu.search_feeds",
-    "profile": "xiaohongshu.user_profile",
-    "note_detail": "xiaohongshu.get_feed_detail",
-}
+SPIDER_DIR = os.environ.get(
+    "SPIDER_XHS_PATH",
+    os.path.join(BASE_DIR, "third_party", "Spider_XHS-master"),
+)
 
 
 def read_keywords(path: str) -> List[str]:
@@ -34,64 +31,30 @@ def read_keywords(path: str) -> List[str]:
     return keywords
 
 
-def _extract_json_fragment(text: str) -> Optional[str]:
-    # Try to extract a JSON object or array from noisy stdout
-    obj_match = re.search(r"\{[\s\S]*\}", text)
-    arr_match = re.search(r"\[[\s\S]*\]", text)
-    if obj_match:
-        return obj_match.group(0)
-    if arr_match:
-        return arr_match.group(0)
+def read_cookies(spider_dir: str) -> Optional[str]:
+    env_override = os.environ.get("XHS_COOKIES")
+    if env_override:
+        return env_override
+    env_path = os.path.join(spider_dir, ".env")
+    if not os.path.exists(env_path):
+        return None
+    with open(env_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith("COOKIES="):
+                val = line.split("=", 1)[1].strip()
+                # strip optional quotes
+                if (val.startswith("'") and val.endswith("'")) or (val.startswith('"') and val.endswith('"')):
+                    val = val[1:-1]
+                return val
     return None
 
 
-def parse_json_output(text: str) -> Optional[Any]:
-    text = text.strip()
-    if not text:
-        return None
-    try:
-        return json.loads(text)
-    except Exception:
-        frag = _extract_json_fragment(text)
-        if not frag:
-            return None
-        try:
-            return json.loads(frag)
-        except Exception:
-            return None
-
-
-def call_mcporter(endpoint: str, params: Optional[List[str]], errors: List[Dict[str, Any]], context: str) -> Optional[Any]:
-    cmd = [MCPORTER_BIN, "call", endpoint]
-    if params:
-        cmd.extend(params)
-    try:
-        res = subprocess.run(cmd, capture_output=True, text=True)
-    except Exception as e:
-        errors.append({
-            "step": context,
-            "error": f"exec_failed: {e}",
-            "timestamp": dt.datetime.now().isoformat(),
-        })
-        return None
-
-    if res.returncode != 0:
-        errors.append({
-            "step": context,
-            "error": f"mcporter_exit_{res.returncode}: {res.stderr.strip()}",
-            "timestamp": dt.datetime.now().isoformat(),
-        })
-        return None
-
-    data = parse_json_output(res.stdout)
-    if data is None:
-        errors.append({
-            "step": context,
-            "error": "parse_failed: stdout not valid json",
-            "timestamp": dt.datetime.now().isoformat(),
-        })
-        return None
-    return data
+def ensure_spider_import(spider_dir: str) -> None:
+    if not os.path.isdir(spider_dir):
+        raise FileNotFoundError(f"Spider_XHS not found at {spider_dir}")
+    if spider_dir not in sys.path:
+        sys.path.insert(0, spider_dir)
 
 
 def coerce_int(val: Any) -> int:
@@ -105,119 +68,67 @@ def coerce_int(val: Any) -> int:
         return 0
 
 
-def extract_items(obj: Any) -> List[Dict[str, Any]]:
-    if obj is None:
-        return []
-    if isinstance(obj, list):
-        return [x for x in obj if isinstance(x, dict)]
-    if isinstance(obj, dict):
-        for key in ["items", "data", "notes", "feeds", "list"]:
-            if key in obj and isinstance(obj[key], list):
-                return [x for x in obj[key] if isinstance(x, dict)]
-    return []
-
-
-def extract_author(note: Dict[str, Any]) -> Tuple[Optional[str], Optional[str]]:
-    for key in ["user", "author", "note_user", "userInfo", "user_info"]:
-        if key in note and isinstance(note[key], dict):
-            user = note[key]
-            user_id = user.get("user_id") or user.get("id") or user.get("uid")
-            nickname = user.get("nickname") or user.get("name")
-            return str(user_id) if user_id is not None else None, nickname
-    # Fallback: flat fields
-    user_id = note.get("user_id") or note.get("uid")
-    nickname = note.get("nickname") or note.get("author")
+def extract_author_from_search(note: Dict[str, Any]) -> Tuple[Optional[str], Optional[str]]:
+    # Search results usually contain note_card.user
+    user = None
+    if isinstance(note.get("note_card"), dict):
+        user = note.get("note_card", {}).get("user")
+    if not user and isinstance(note.get("user"), dict):
+        user = note.get("user")
+    if not user:
+        return None, None
+    user_id = user.get("user_id") or user.get("id")
+    nickname = user.get("nickname") or user.get("name")
     return (str(user_id) if user_id is not None else None), nickname
 
 
-def extract_engagement(note: Dict[str, Any]) -> int:
-    like = note.get("like_count") or note.get("liked_count") or note.get("likes")
-    collect = note.get("collect_count") or note.get("collected_count") or note.get("collects")
-    comment = note.get("comment_count") or note.get("comments_count") or note.get("comments")
-    return coerce_int(like) + coerce_int(collect) + coerce_int(comment)
+def extract_engagement_from_search(note: Dict[str, Any]) -> int:
+    info = None
+    if isinstance(note.get("note_card"), dict):
+        info = note.get("note_card", {}).get("interact_info")
+    if not info and isinstance(note.get("interact_info"), dict):
+        info = note.get("interact_info")
+    if info:
+        return coerce_int(info.get("liked_count")) + coerce_int(info.get("collected_count")) + coerce_int(info.get("comment_count"))
+    return coerce_int(note.get("like_count")) + coerce_int(note.get("collect_count")) + coerce_int(note.get("comment_count"))
 
 
-def extract_note_basic(note: Dict[str, Any]) -> Dict[str, Any]:
-    xsec = note.get("xsec_token") or note.get("xsecToken") or note.get("xsec_token_info")
+def note_url(note_id: str, xsec_token: str, source: str = "pc_search") -> str:
+    return f"https://www.xiaohongshu.com/explore/{note_id}?xsec_token={xsec_token}&xsec_source={source}"
+
+
+def user_url(user_id: str, xsec_token: str, source: str = "pc_search") -> str:
+    return f"https://www.xiaohongshu.com/user/profile/{user_id}?xsec_token={xsec_token}&xsec_source={source}"
+
+
+def summarize_note(detail: Dict[str, Any]) -> Dict[str, Any]:
     return {
-        "note_id": note.get("note_id") or note.get("feed_id") or note.get("id") or note.get("nid"),
-        "feed_id": note.get("feed_id") or note.get("note_id") or note.get("id") or note.get("nid"),
-        "title": note.get("title") or note.get("displayTitle") or note.get("desc"),
-        "note_type": note.get("note_type") or note.get("type"),
-        "publish_time": note.get("publish_time") or note.get("time") or note.get("timestamp"),
-        "like_count": coerce_int(note.get("like_count") or note.get("liked_count") or note.get("likes")),
-        "collect_count": coerce_int(note.get("collect_count") or note.get("collected_count") or note.get("collects")),
-        "comment_count": coerce_int(note.get("comment_count") or note.get("comments_count") or note.get("comments")),
-        "share_count": coerce_int(note.get("share_count") or note.get("shared_count") or note.get("shares")),
-        "xsec_token": xsec,
+        "note_id": detail.get("note_id"),
+        "title": detail.get("title"),
+        "note_type": detail.get("note_type"),
+        "publish_time": detail.get("upload_time"),
+        "like_count": coerce_int(detail.get("liked_count")),
+        "collect_count": coerce_int(detail.get("collected_count")),
+        "comment_count": coerce_int(detail.get("comment_count")),
+        "share_count": coerce_int(detail.get("share_count")),
+        "tags": detail.get("tags") or [],
+        "detail": {
+            "content_text": detail.get("desc"),
+            "cover_url": detail.get("video_cover") or (detail.get("image_list")[0] if detail.get("image_list") else None),
+            "media_urls": detail.get("image_list") or ([detail.get("video_addr")] if detail.get("video_addr") else None),
+            "topics": detail.get("tags") or [],
+            "mentions": [],
+            "location": detail.get("ip_location"),
+        },
     }
-
-
-def extract_note_detail(obj: Any) -> Dict[str, Any]:
-    if isinstance(obj, dict):
-        note = obj.get("note") if isinstance(obj.get("note"), dict) else obj
-    else:
-        return {}
-    return {
-        "content_text": note.get("content_text") or note.get("desc") or note.get("content"),
-        "cover_url": note.get("cover_url") or note.get("cover") or note.get("image"),
-        "media_urls": note.get("media_urls") or note.get("images") or note.get("video_urls"),
-        "topics": note.get("topics") or note.get("topic") or note.get("hashtags"),
-        "mentions": note.get("mentions") or note.get("at_users"),
-        "location": note.get("location") or note.get("geo"),
-    }
-
-
-def extract_profile(obj: Any, fallback_nickname: Optional[str]) -> Dict[str, Any]:
-    user = obj.get("user") if isinstance(obj, dict) and isinstance(obj.get("user"), dict) else obj
-    if not isinstance(user, dict):
-        user = {}
-    return {
-        "user_id": user.get("user_id") or user.get("id") or user.get("uid"),
-        "nickname": user.get("nickname") or user.get("name") or fallback_nickname,
-        "bio": user.get("bio") or user.get("desc") or user.get("signature"),
-        "follower_count": coerce_int(user.get("follower_count") or user.get("followers") or user.get("fans")),
-        "note_count": coerce_int(user.get("note_count") or user.get("notes") or user.get("posts")),
-        "verified": user.get("verified") or user.get("is_verified"),
-        "tags": user.get("tags") or user.get("tag_list") or user.get("fields"),
-    }
-
-
-def extract_collections(obj: Any) -> List[Dict[str, Any]]:
-    items = extract_items(obj)
-    collections: List[Dict[str, Any]] = []
-    for c in items:
-        collections.append({
-            "collection_id": c.get("collection_id") or c.get("id") or c.get("cid"),
-            "collection_name": c.get("collection_name") or c.get("name") or c.get("title"),
-            "note_count": coerce_int(c.get("note_count") or c.get("count")),
-            "top_note_id": c.get("top_note_id") or c.get("topNoteId"),
-        })
-    return collections
-
-
-def choose_top_note(notes: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
-    if not notes:
-        return None
-    def score(n: Dict[str, Any]) -> int:
-        return coerce_int(n.get("like_count")) + coerce_int(n.get("collect_count")) + coerce_int(n.get("comment_count"))
-    return sorted(notes, key=score, reverse=True)[0]
-
-
-def fetch_note_detail(feed_id: str, xsec_token: str, errors: List[Dict[str, Any]]) -> Dict[str, Any]:
-    data = call_mcporter(
-        ENDPOINTS["note_detail"],
-        [f"feed_id={feed_id}", f"xsec_token={xsec_token}"],
-        errors,
-        "note_detail",
-    )
-    return extract_note_detail(data)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", help="YYYY-MM-DD", default=dt.date.today().isoformat())
     parser.add_argument("--sleep", type=float, default=0.5, help="sleep seconds between API calls")
+    parser.add_argument("--max-notes-per-user", type=int, default=0, help="0 means no limit")
+    parser.add_argument("--search-num", type=int, default=50, help="notes per keyword for candidate discovery")
     args = parser.parse_args()
 
     os.makedirs(RAW_DIR, exist_ok=True)
@@ -227,31 +138,56 @@ def main() -> int:
         print(f"No keywords found in {KEYWORDS_PATH}")
         return 1
 
+    ensure_spider_import(SPIDER_DIR)
+    from apis.xhs_pc_apis import XHS_Apis  # type: ignore
+    from xhs_utils.data_util import handle_note_info, handle_user_info  # type: ignore
+
+    cookies_str = read_cookies(SPIDER_DIR)
+    if not cookies_str:
+        print("COOKIES not found. Please set COOKIES in Spider_XHS .env or XHS_COOKIES env var.")
+        return 1
+
+    xhs_apis = XHS_Apis()
     errors: List[Dict[str, Any]] = []
 
     # Search and aggregate candidates
     candidate_map: Dict[str, Dict[str, Any]] = {}
     for kw in keywords:
-        data = call_mcporter(ENDPOINTS["search"], [f"keyword={kw}"], errors, f"search:{kw}")
-        items = extract_items(data)
-        for note in items:
-            user_id, nickname = extract_author(note)
-            if not user_id:
+        try:
+            success, msg, notes = xhs_apis.search_some_note(kw, args.search_num, cookies_str)
+            if not success:
+                raise Exception(msg)
+            if not notes:
+                errors.append({
+                    "step": f"search:{kw}",
+                    "error": "no_results",
+                    "timestamp": dt.datetime.now().isoformat(),
+                })
                 continue
-            engagement = extract_engagement(note)
-            xsec_token = note.get("xsecToken") or note.get("xsec_token")
-            if user_id not in candidate_map:
-                candidate_map[user_id] = {
-                    "user_id": user_id,
-                    "nickname": nickname,
-                    "engagement_total": 0,
-                    "source_keywords": set(),
-                    "xsec_token": xsec_token,
-                }
-            candidate_map[user_id]["engagement_total"] += engagement
-            candidate_map[user_id]["source_keywords"].add(kw)
-            if not candidate_map[user_id].get("xsec_token") and xsec_token:
-                candidate_map[user_id]["xsec_token"] = xsec_token
+            for note in notes:
+                user_id, nickname = extract_author_from_search(note)
+                if not user_id:
+                    continue
+                engagement = extract_engagement_from_search(note)
+                xsec_token = note.get("xsec_token") or note.get("xsecToken")
+                if user_id not in candidate_map:
+                    candidate_map[user_id] = {
+                        "user_id": user_id,
+                        "nickname": nickname,
+                        "engagement_total": 0,
+                        "source_keywords": set(),
+                        "xsec_token": xsec_token,
+                    }
+                candidate_map[user_id]["engagement_total"] += engagement
+                candidate_map[user_id]["source_keywords"].add(kw)
+                if not candidate_map[user_id].get("xsec_token") and xsec_token:
+                    candidate_map[user_id]["xsec_token"] = xsec_token
+        except Exception as e:
+            errors.append({
+                "step": f"search:{kw}",
+                "error": str(e),
+                "timestamp": dt.datetime.now().isoformat(),
+            })
         time.sleep(args.sleep)
 
     candidates = list(candidate_map.values())
@@ -266,6 +202,7 @@ def main() -> int:
     for acc in selected:
         user_id = acc["user_id"]
         nickname = acc.get("nickname")
+        xsec_token = acc.get("xsec_token") or ""
         account_entry: Dict[str, Any] = {
             "user_id": user_id,
             "nickname": nickname,
@@ -275,37 +212,100 @@ def main() -> int:
             "top_note": None,
         }
 
-        xsec_token = acc.get("xsec_token")
-        if not xsec_token:
+        try:
+            success, msg, user_info = xhs_apis.get_user_info(user_id, cookies_str)
+            if not success:
+                raise Exception(msg)
+            if user_info and "data" in user_info:
+                user_profile = handle_user_info(user_info["data"], user_id)
+                account_entry["profile"] = {
+                    "user_id": user_profile.get("user_id"),
+                    "nickname": user_profile.get("nickname"),
+                    "bio": user_profile.get("desc"),
+                    "follower_count": coerce_int(user_profile.get("fans")),
+                    "note_count": coerce_int(user_profile.get("interaction")),
+                    "verified": None,
+                    "tags": user_profile.get("tags"),
+                }
+        except Exception as e:
             errors.append({
-                "step": "profile",
-                "error": f"missing_xsec_token_for_user:{user_id}",
+                "step": f"profile:{user_id}",
+                "error": str(e),
                 "timestamp": dt.datetime.now().isoformat(),
             })
-            accounts.append(account_entry)
-            continue
 
-        profile_data = call_mcporter(
-            ENDPOINTS["profile"],
-            [f"user_id={user_id}", f"xsec_token={xsec_token}"],
-            errors,
-            "profile",
-        )
-        if profile_data is not None:
-            account_entry["profile"] = extract_profile(profile_data, nickname)
-        time.sleep(args.sleep)
+        try:
+            url = user_url(user_id, xsec_token or "", "pc_search")
+            success, msg, all_notes = xhs_apis.get_user_all_notes(url, cookies_str)
+            if not success:
+                raise Exception(msg)
+            if args.max_notes_per_user and len(all_notes) > args.max_notes_per_user:
+                all_notes = all_notes[: args.max_notes_per_user]
 
-        # Use notes from profile response if available; otherwise fallback to search items by user
-        profile_notes = [extract_note_basic(x) for x in extract_items(profile_data)]
-        notes = profile_notes if profile_notes else []
-        account_entry["notes"] = notes
+            note_summaries: List[Dict[str, Any]] = []
+            collection_map: Dict[str, List[Dict[str, Any]]] = {}
 
-        top_note = choose_top_note(notes)
-        if top_note and top_note.get("feed_id") and top_note.get("xsec_token"):
-            detail = fetch_note_detail(str(top_note["feed_id"]), str(top_note["xsec_token"]), errors)
-            top_note["detail"] = detail
-        account_entry["top_note"] = top_note
-        time.sleep(args.sleep)
+            for simple_note in all_notes:
+                note_id = simple_note.get("note_id") or simple_note.get("id")
+                note_token = simple_note.get("xsec_token") or simple_note.get("xsecToken")
+                if not note_id or not note_token:
+                    continue
+                n_url = note_url(str(note_id), str(note_token), "pc_user")
+                success, msg, note_info = xhs_apis.get_note_info(n_url, cookies_str)
+                if not success:
+                    errors.append({
+                        "step": f"note:{note_id}",
+                        "error": msg,
+                        "timestamp": dt.datetime.now().isoformat(),
+                    })
+                    continue
+                if not note_info or "data" not in note_info or not note_info["data"].get("items"):
+                    continue
+                item = note_info["data"]["items"][0]
+                item["url"] = n_url
+                detail = handle_note_info(item)
+                summary = summarize_note(detail)
+                note_summaries.append(summary)
+
+                tags = summary.get("tags") or []
+                collection_name = tags[0] if tags else "未分类"
+                collection_map.setdefault(collection_name, []).append(summary)
+
+                time.sleep(args.sleep)
+
+            account_entry["notes"] = note_summaries
+
+            # Build collections and pick top note per collection
+            for cname, notes in collection_map.items():
+                notes_sorted = sorted(
+                    notes,
+                    key=lambda n: coerce_int(n.get("like_count")) + coerce_int(n.get("collect_count")) + coerce_int(n.get("comment_count")),
+                    reverse=True,
+                )
+                top_note = notes_sorted[0] if notes_sorted else None
+                account_entry["collections"].append({
+                    "collection_id": f"tag:{cname}",
+                    "collection_name": cname,
+                    "note_count": len(notes),
+                    "top_note_id": top_note.get("note_id") if top_note else None,
+                    "top_note": top_note,
+                    "notes_counted": len(notes),
+                })
+
+            # If no collections, fallback to top note
+            if not account_entry["collections"] and note_summaries:
+                notes_sorted = sorted(
+                    note_summaries,
+                    key=lambda n: coerce_int(n.get("like_count")) + coerce_int(n.get("collect_count")) + coerce_int(n.get("comment_count")),
+                    reverse=True,
+                )
+                account_entry["top_note"] = notes_sorted[0]
+        except Exception as e:
+            errors.append({
+                "step": f"user_notes:{user_id}",
+                "error": str(e),
+                "timestamp": dt.datetime.now().isoformat(),
+            })
 
         accounts.append(account_entry)
 

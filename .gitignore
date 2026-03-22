@@ -1,3 +1,5 @@
 .DS_Store
 xhs/raw/
 xhs/analysis/
+third_party/Spider_XHS-master/.env
+third_party/Spider_XHS-master/datas/
