@@ -10,6 +10,7 @@ def main() -> int:
     parser.add_argument("--date", help="YYYY-MM-DD", default=dt.date.today().isoformat())
     parser.add_argument("--sleep", type=float, default=0.5)
     parser.add_argument("--max-notes-per-user", type=int, default=0)
+    parser.add_argument("--search-num", type=int, default=50)
     args = parser.parse_args()
 
     fetch_cmd = [
@@ -22,6 +23,8 @@ def main() -> int:
         str(args.sleep),
         "--max-notes-per-user",
         str(args.max_notes_per_user),
+        "--search-num",
+        str(args.search_num),
     ]
     render_cmd = [sys.executable, "-m", "xhs.render_xhs_md", "--date", args.date]
 
