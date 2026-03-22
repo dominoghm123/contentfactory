@@ -9,9 +9,20 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", help="YYYY-MM-DD", default=dt.date.today().isoformat())
     parser.add_argument("--sleep", type=float, default=0.5)
+    parser.add_argument("--max-notes-per-user", type=int, default=0)
     args = parser.parse_args()
 
-    fetch_cmd = [sys.executable, "-m", "xhs.fetch_xhs_raw", "--date", args.date, "--sleep", str(args.sleep)]
+    fetch_cmd = [
+        sys.executable,
+        "-m",
+        "xhs.fetch_xhs_raw",
+        "--date",
+        args.date,
+        "--sleep",
+        str(args.sleep),
+        "--max-notes-per-user",
+        str(args.max_notes_per_user),
+    ]
     render_cmd = [sys.executable, "-m", "xhs.render_xhs_md", "--date", args.date]
 
     res = subprocess.run(fetch_cmd)
