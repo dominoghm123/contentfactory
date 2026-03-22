@@ -17,10 +17,7 @@ MCPORTER_BIN = os.environ.get("MCPORTER_BIN", "/opt/homebrew/bin/mcporter")
 ENDPOINTS = {
     "search": "xiaohongshu.search_feeds",
     "profile": "xiaohongshu.user_profile",
-    "collections": "xiaohongshu.user_collections",
-    "user_notes": "xiaohongshu.user_notes",
-    "collection_notes": "xiaohongshu.collection_notes",
-    "note_detail": "xiaohongshu.note_detail",
+    "note_detail": "xiaohongshu.get_feed_detail",
 }
 
 
@@ -64,10 +61,10 @@ def parse_json_output(text: str) -> Optional[Any]:
             return None
 
 
-def call_mcporter(endpoint: str, param: Optional[str], errors: List[Dict[str, Any]], context: str) -> Optional[Any]:
+def call_mcporter(endpoint: str, params: Optional[List[str]], errors: List[Dict[str, Any]], context: str) -> Optional[Any]:
     cmd = [MCPORTER_BIN, "call", endpoint]
-    if param:
-        cmd.append(param)
+    if params:
+        cmd.extend(params)
     try:
         res = subprocess.run(cmd, capture_output=True, text=True)
     except Exception as e:
@@ -141,8 +138,10 @@ def extract_engagement(note: Dict[str, Any]) -> int:
 
 
 def extract_note_basic(note: Dict[str, Any]) -> Dict[str, Any]:
+    xsec = note.get("xsec_token") or note.get("xsecToken") or note.get("xsec_token_info")
     return {
-        "note_id": note.get("note_id") or note.get("id") or note.get("nid"),
+        "note_id": note.get("note_id") or note.get("feed_id") or note.get("id") or note.get("nid"),
+        "feed_id": note.get("feed_id") or note.get("note_id") or note.get("id") or note.get("nid"),
         "title": note.get("title") or note.get("displayTitle") or note.get("desc"),
         "note_type": note.get("note_type") or note.get("type"),
         "publish_time": note.get("publish_time") or note.get("time") or note.get("timestamp"),
@@ -150,6 +149,7 @@ def extract_note_basic(note: Dict[str, Any]) -> Dict[str, Any]:
         "collect_count": coerce_int(note.get("collect_count") or note.get("collected_count") or note.get("collects")),
         "comment_count": coerce_int(note.get("comment_count") or note.get("comments_count") or note.get("comments")),
         "share_count": coerce_int(note.get("share_count") or note.get("shared_count") or note.get("shares")),
+        "xsec_token": xsec,
     }
 
 
@@ -204,20 +204,13 @@ def choose_top_note(notes: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return sorted(notes, key=score, reverse=True)[0]
 
 
-def fetch_notes_for_collection(collection_id: str, errors: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    data = call_mcporter(ENDPOINTS["collection_notes"], f"collection_id:{collection_id}", errors, "collection_notes")
-    items = extract_items(data)
-    return [extract_note_basic(x) for x in items]
-
-
-def fetch_notes_for_user(user_id: str, errors: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    data = call_mcporter(ENDPOINTS["user_notes"], f"user_id:{user_id}", errors, "user_notes")
-    items = extract_items(data)
-    return [extract_note_basic(x) for x in items]
-
-
-def fetch_note_detail(note_id: str, errors: List[Dict[str, Any]]) -> Dict[str, Any]:
-    data = call_mcporter(ENDPOINTS["note_detail"], f"note_id:{note_id}", errors, "note_detail")
+def fetch_note_detail(feed_id: str, xsec_token: str, errors: List[Dict[str, Any]]) -> Dict[str, Any]:
+    data = call_mcporter(
+        ENDPOINTS["note_detail"],
+        [f"feed_id={feed_id}", f"xsec_token={xsec_token}"],
+        errors,
+        "note_detail",
+    )
     return extract_note_detail(data)
 
 
@@ -239,22 +232,26 @@ def main() -> int:
     # Search and aggregate candidates
     candidate_map: Dict[str, Dict[str, Any]] = {}
     for kw in keywords:
-        data = call_mcporter(ENDPOINTS["search"], f"keyword:{kw}", errors, f"search:{kw}")
+        data = call_mcporter(ENDPOINTS["search"], [f"keyword={kw}"], errors, f"search:{kw}")
         items = extract_items(data)
         for note in items:
             user_id, nickname = extract_author(note)
             if not user_id:
                 continue
             engagement = extract_engagement(note)
+            xsec_token = note.get("xsecToken") or note.get("xsec_token")
             if user_id not in candidate_map:
                 candidate_map[user_id] = {
                     "user_id": user_id,
                     "nickname": nickname,
                     "engagement_total": 0,
                     "source_keywords": set(),
+                    "xsec_token": xsec_token,
                 }
             candidate_map[user_id]["engagement_total"] += engagement
             candidate_map[user_id]["source_keywords"].add(kw)
+            if not candidate_map[user_id].get("xsec_token") and xsec_token:
+                candidate_map[user_id]["xsec_token"] = xsec_token
         time.sleep(args.sleep)
 
     candidates = list(candidate_map.values())
@@ -278,38 +275,37 @@ def main() -> int:
             "top_note": None,
         }
 
-        profile_data = call_mcporter(ENDPOINTS["profile"], f"user_id:{user_id}", errors, "profile")
+        xsec_token = acc.get("xsec_token")
+        if not xsec_token:
+            errors.append({
+                "step": "profile",
+                "error": f"missing_xsec_token_for_user:{user_id}",
+                "timestamp": dt.datetime.now().isoformat(),
+            })
+            accounts.append(account_entry)
+            continue
+
+        profile_data = call_mcporter(
+            ENDPOINTS["profile"],
+            [f"user_id={user_id}", f"xsec_token={xsec_token}"],
+            errors,
+            "profile",
+        )
         if profile_data is not None:
             account_entry["profile"] = extract_profile(profile_data, nickname)
         time.sleep(args.sleep)
 
-        collections_data = call_mcporter(ENDPOINTS["collections"], f"user_id:{user_id}", errors, "collections")
-        collections = extract_collections(collections_data)
+        # Use notes from profile response if available; otherwise fallback to search items by user
+        profile_notes = [extract_note_basic(x) for x in extract_items(profile_data)]
+        notes = profile_notes if profile_notes else []
+        account_entry["notes"] = notes
 
-        if collections:
-            for c in collections:
-                cid = c.get("collection_id")
-                if not cid:
-                    continue
-                notes = fetch_notes_for_collection(str(cid), errors)
-                top_note = choose_top_note(notes)
-                if top_note and top_note.get("note_id"):
-                    detail = fetch_note_detail(str(top_note["note_id"]), errors)
-                    top_note["detail"] = detail
-                c["top_note"] = top_note
-                c["notes_counted"] = len(notes)
-                account_entry["collections"].append(c)
-                time.sleep(args.sleep)
-        else:
-            # Fallback to all notes
-            notes = fetch_notes_for_user(str(user_id), errors)
-            account_entry["notes"] = notes
-            top_note = choose_top_note(notes)
-            if top_note and top_note.get("note_id"):
-                detail = fetch_note_detail(str(top_note["note_id"]), errors)
-                top_note["detail"] = detail
-            account_entry["top_note"] = top_note
-            time.sleep(args.sleep)
+        top_note = choose_top_note(notes)
+        if top_note and top_note.get("feed_id") and top_note.get("xsec_token"):
+            detail = fetch_note_detail(str(top_note["feed_id"]), str(top_note["xsec_token"]), errors)
+            top_note["detail"] = detail
+        account_entry["top_note"] = top_note
+        time.sleep(args.sleep)
 
         accounts.append(account_entry)
 
