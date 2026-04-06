@@ -4,6 +4,24 @@
 
 `Travel is interpretation, not just consumption.`
 
+## Image assets (ready to post)
+
+IG carousel (`1080x1350`):
+
+1. `assets/2026-04-07/ig_post_03_slide_01.png`
+2. `assets/2026-04-07/ig_post_03_slide_02.png`
+3. `assets/2026-04-07/ig_post_03_slide_03.png`
+4. `assets/2026-04-07/ig_post_03_slide_04.png`
+5. `assets/2026-04-07/ig_post_03_slide_05.png`
+6. `assets/2026-04-07/ig_post_03_slide_06.png`
+
+Pinterest pins (`1000x1500`):
+
+1. `assets/2026-04-07/pin_09.png`
+2. `assets/2026-04-07/pin_10.png`
+3. `assets/2026-04-07/pin_11.png`
+4. `assets/2026-04-07/pin_12.png`
+
 ## IG Post 03 (Manual Publish)
 
 ### Carousel (6 slides)
@@ -56,4 +74,3 @@ This is how a short trip can still become a deep one.
 2. Publish Pins (`pin_09` to `pin_12`).
 3. Publish Threads (`threads_post_03`).
 4. Record URLs and timestamps.
-

@@ -11,6 +11,7 @@
 3. Threads: 2 posts total (1/day, derived from IG angle).
 4. Replay: T+2h for both days, plus T+24h for Day 1 content.
 5. Decision artifact: one `2-Day Replay Decision Memo`.
+6. Each publish pack includes both copy and platform-size images.
 
 ## 2) Parallel Split
 
@@ -30,7 +31,7 @@
 ## 3) Hour-by-Hour Runbook (Today 2026-04-06)
 
 1. 16:00-16:30  
-   - Finalize Day 2 content pack and UTM links.
+   - Finalize Day 2 content pack, UTM links, and image assets.
 2. 16:30-17:00  
    - Publish IG + Threads + 4 Pinterest pins manually.
 3. 17:00-17:15  
@@ -43,7 +44,7 @@
 ## 4) Hour-by-Hour Runbook (Tomorrow 2026-04-07)
 
 1. 10:00-10:30  
-   - Read Day1/Day2 replay signals, finalize Day3 pack.
+   - Read Day1/Day2 replay signals, finalize Day3 copy + image pack.
 2. 10:30-11:00  
    - Publish IG + Threads + 4 Pinterest pins manually.
 3. 11:00-11:15  
@@ -69,4 +70,3 @@
 2. No new platform expansion.
 3. No dashboard build.
 4. No blocking on OpenClaw production completion.
-

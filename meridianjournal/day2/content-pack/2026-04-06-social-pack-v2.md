@@ -4,6 +4,24 @@
 
 `Don't collect spots. Read systems.`
 
+## Image assets (ready to post)
+
+IG carousel (`1080x1350`):
+
+1. `assets/2026-04-06/ig_post_02_slide_01.png`
+2. `assets/2026-04-06/ig_post_02_slide_02.png`
+3. `assets/2026-04-06/ig_post_02_slide_03.png`
+4. `assets/2026-04-06/ig_post_02_slide_04.png`
+5. `assets/2026-04-06/ig_post_02_slide_05.png`
+6. `assets/2026-04-06/ig_post_02_slide_06.png`
+
+Pinterest pins (`1000x1500`):
+
+1. `assets/2026-04-06/pin_05.png`
+2. `assets/2026-04-06/pin_06.png`
+3. `assets/2026-04-06/pin_07.png`
+4. `assets/2026-04-06/pin_08.png`
+
 ## IG Post 02 (Manual Publish)
 
 ### Carousel (6 slides)
@@ -60,4 +78,3 @@ If you're planning a trip and want to understand the city before arriving, our S
 2. Publish Pins (`pin_05` to `pin_08`).
 3. Publish Threads (`threads_post_02`).
 4. Record all URLs immediately.
-
