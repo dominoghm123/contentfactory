@@ -1,30 +1,29 @@
-# Parallel Owner Checklist (2026-04-06 to 2026-04-07)
+# 两天并行负责人清单（2026-04-06 至 2026-04-07）
 
-## You (OpenClaw + Accounts)
+## 你（OpenClaw + 账号）
 
-1. OpenClaw:
-   - Confirm deployment status (`not started / in progress / ready`).
-   - Confirm auth token mode enabled.
-   - Confirm Discord channel connectivity test.
-2. Accounts:
-   - IG Business creation status.
-   - Threads account status.
-   - Pinterest posting access status.
-3. Publishing:
-   - Manual publish IG/Threads/Pinterest based on pack files.
-4. Evidence:
-   - Fill publish URLs and timestamps right after posting.
+1. OpenClaw
+   - 确认部署状态：`未开始 / 进行中 / 可用`
+   - 确认 token 鉴权已开启
+   - 确认 Discord 频道连通测试是否通过
+2. 账号
+   - IG Business 创建状态
+   - Threads 可用状态
+   - Pinterest 发布权限状态
+3. 发布
+   - 按内容包手动发布 IG / Threads / Pinterest
+4. 证据
+   - 发布后立刻补 URL 和时间戳
 
-## Me (Content + Replay + Decision)
+## 我（内容 + 回测 + 决策）
 
-1. Provide final copy packs for both days.
-2. Maintain replay CSV with strict required fields.
-3. Produce 2-day decision memo from captured data.
-4. Prepare next-cycle recommendation with only 3 tests.
+1. 提供两天的最终内容包
+2. 维护 replay CSV，保证必填字段纪律
+3. 基于采集到的数据输出两天决策 memo
+4. 只保留 3 个下一轮测试建议，避免发散
 
-## Shared Hard Rules
+## 共享硬规则
 
-1. If any row misses `publish_url`, mark row as `LOW_CONFIDENCE`.
-2. No data -> no strong conclusion.
-3. No new tools/platforms before this 2-day loop closes.
-
+1. 任意一行缺少 `publish_url`，该行必须标记为 `LOW_CONFIDENCE`
+2. 没有数据，就不能下强结论
+3. 在两天闭环完成前，不引入新工具或新平台

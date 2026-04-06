@@ -1,94 +1,116 @@
-# IG/Pinterest Style + Workflow v3 (MVP Lock)
+# IG / Pinterest 风格与工作流 v3（MVP 锁定版）
 
-## 1) Creative Direction (redefined)
+## 1. 创意方向重新定义
 
-## Recommended style: **Editorial City Intelligence**
+### 推荐方向：**Editorial City Intelligence / 编辑部式城市洞察**
 
-Visual principles:
+这套风格不是旅行攻略感，也不是纯审美 moodboard，而是“有研究感的文化解读”。
 
-1. Noir editorial base (black/ink) with restrained ivory text.
-2. Clear hierarchy: one strong headline, one analytical subline.
-3. No generic travel aesthetic; tone is "research-led cultural interpretation".
-4. Reusable template system:
-   - IG carousel cover style
-   - IG body slide style
-   - Pinterest headline pin style
+### 视觉原则
 
-Copy principles:
+1. 以深色、墨色、炭黑为基底，文字控制在象牙白系。
+2. 每张封面只保留一个强标题和一个辅助解释，不做信息堆叠。
+3. 避免泛旅行模板感，强调“编辑判断 + 城市系统阅读”。
+4. 所有素材尽量可以复用为三个模版：
+   - IG 首图封面
+   - IG 正文说明页
+   - Pinterest 标题型封面图
 
-1. Hook = contrarian framing in first line.
-2. Body = one interpretation lens + one concrete city signal.
-3. CTA = one action only (playbook OR newsletter, not both in same block).
-4. Avoid fluffy inspiration language; keep analytic clarity.
+### 文案原则
 
-## 2) Cover Formula (production-safe)
+1. 开头必须有反常识钩子。
+2. 正文只保留一个解释框架和一个具体信号。
+3. 每条内容只保留一个 CTA。
+4. 不用空泛鼓舞型语言，优先分析清晰度。
 
-IG cover formula:
+## 2. 封面公式（适合量产）
 
-1. Line 1: city/framing contradiction
-2. Line 2: interpretive thesis
+### IG 封面公式
 
-Examples:
+1. 第一行：城市 / 认知反差
+2. 第二行：解释性判断
+
+示例：
 
 1. `Shanghai is not a checklist city.`  
    `It is a curation system.`
 2. `Don't collect spots.`  
    `Read the city logic.`
 
-Pinterest cover formula:
+### Pinterest 封面公式
 
-1. Utility-led headline (6-10 words)
-2. One proof-oriented subline
+1. 工具型标题（6 到 10 个词）
+2. 一句证明导向的副标题
 
-Examples:
+示例：
 
 1. `How to Read Shanghai Before You Land`
 2. `Travel Better by Reading Local Systems`
 
-## 3) Asset Specs (locked)
+## 3. 资产规格（已锁定）
 
-1. IG portrait: `1080 x 1350` (4:5)
-2. Pinterest: `1000 x 1500` (2:3)
-3. Export: PNG
-4. Naming:
+1. IG 竖版：`1080 x 1350`（4:5）
+2. Pinterest：`1000 x 1500`（2:3）
+3. 导出格式：PNG
+4. 命名规则：
    - `ig_post_XX_slide_YY.png`
    - `pin_XX.png`
 
-## 4) v3 Content Production Workflow
+## 4. v3 内容生产工作流
 
 ```text
-Topic Brief
-  -> Hook Options (2 variants)
-    -> Cover copy finalize
-      -> Asset generation
-        -> Caption finalize
-          -> Manual publish
-            -> Replay capture
-              -> Decision memo
+选题 Brief
+  -> 钩子备选（至少 2 个）
+    -> 封面文案定稿
+      -> 图片生成
+        -> Caption 定稿
+          -> 手动发布
+            -> Replay 回填
+              -> 决策 memo
 ```
 
-## 5) Workflow hardening rules
+## 5. 工作流加固规则
 
-1. Every content item has `content_id` before design starts.
-2. No publish without final `publish_url` backfill.
-3. Replay row missing required fields -> `LOW_CONFIDENCE` decision only.
-4. One-day loop always yields one explicit strategy adjustment.
+1. 每条内容在设计开始前必须先有 `content_id`。
+2. 没有最终 `publish_url` 不算真正发布完成。
+3. 如果 replay 行缺少关键字段，只能输出 `LOW_CONFIDENCE` 结论。
+4. 每天必须明确写出至少一个策略调整动作。
 
-## 6) Collaboration protocol (You + Codex + ClaudeCode)
+## 6. 你 / Codex / ClaudeCode 的协同接口
 
-1. ClaudeCode:
-   - challenge hook quality and positioning coherence.
-2. Codex:
-   - produce assets, validate format, enforce logging discipline.
-3. You:
-   - final editorial approval and publication timing.
+### ClaudeCode
 
-## 7) Tomorrow demo UI mapping (pre-wire contract)
+1. 挑战钩子质量
+2. 校验定位是否一致
+3. 帮你做“该不该发、该不该这样说”的判断
 
-UI must expose these four modules explicitly:
+### Codex
 
-1. `Production` (brief -> copy -> assets)
-2. `Management` (status, owner, due, risk)
-3. `Distribution` (manual today, auto pending)
-4. `Replay` (T+2/T+24 metrics + decision output)
+1. 生成素材与图片资产
+2. 校验尺寸、命名和工作流完整性
+3. 保证回测字段和记录纪律
 
+### 你
+
+1. 做最终编辑判断
+2. 决定发布时间
+3. 手动完成平台发布
+
+## 7. 明天演示界面的映射要求
+
+演示 UI 必须清晰展示四个模块：
+
+1. `内容生产`：brief -> 文案 -> 图片
+2. `内容管理`：状态、负责人、风险、证据路径
+3. `内容分发`：当前手动发布，自动发布明确标注“待上线”
+4. `数据回测`：T+2 / T+24 指标与策略结论
+
+## 8. 当前风格判断
+
+这一版风格已经足够进入 MVP，不需要再追求“更完整品牌手册”。
+
+接下来真正重要的是：
+
+1. 把封面与文案的风格统一起来
+2. 确保每天都能产出
+3. 用回测结果逼出下一轮调整

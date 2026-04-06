@@ -1,32 +1,32 @@
-# 2-Day Replay Decision Memo (Template)
+# 两天 Replay 决策备忘录（模板）
 
-**Date:** 2026-04-07  
-**Window reviewed:** 2026-04-06 to 2026-04-07  
-**Prepared by:** Meridian Journal Content Factory
+**日期：** 2026-04-07  
+**复盘窗口：** 2026-04-06 至 2026-04-07  
+**整理方：** Meridian Journal Content Factory
 
-## 1) Data completeness check
+## 1. 数据完整性检查
 
-1. Rows expected:
-2. Rows completed:
-3. Missing required fields:
+1. 预期行数：
+2. 实际完成行数：
+3. 缺失的关键字段：
    - `publish_url`
    - `impressions`
    - `link_clicks`
-4. Confidence level: `HIGH | MEDIUM | LOW`
+4. 本轮结论可信度：`HIGH | MEDIUM | LOW`
 
-## 2) What performed best (evidence only)
+## 2. 什么表现最好（只写有证据的判断）
 
-1. Top IG post by engagement rate:
-2. Top Pinterest pin by outbound click:
-3. Threads signal quality:
+1. 互动率最高的 IG 内容：
+2. 导出点击最好的 Pinterest pin：
+3. Threads 的信号质量：
 
-## 3) What underperformed
+## 3. 什么表现较弱
 
-1. Weakest hook pattern:
-2. Weakest CTA pattern:
-3. Platform/content mismatch notes:
+1. 最弱的钩子模式：
+2. 最弱的 CTA 模式：
+3. 平台与内容不匹配的现象：
 
-## 4) Keep / Stop / Test Next
+## 4. Keep / Stop / Test Next
 
 ### Keep
 
@@ -38,21 +38,20 @@
 1.
 2.
 
-### Test Next (next 3 tests only)
+### Test Next（下一轮只保留 3 个测试）
 
 1.
 2.
 3.
 
-## 5) Explicit strategy update for next cycle
+## 5. 下一轮的明确策略更新
 
-1. Topic focus:
-2. Hook template:
-3. CTA template:
-4. Posting time window:
+1. 主题聚焦：
+2. 钩子模板：
+3. CTA 模板：
+4. 发布时间窗口：
 
-## 6) Open issues / blockers
+## 6. 未解决问题 / 阻塞
 
 1.
 2.
-

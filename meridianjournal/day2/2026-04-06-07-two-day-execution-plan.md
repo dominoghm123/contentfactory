@@ -1,72 +1,78 @@
-# Meridian Journal 2-Day Compressed MVP Plan
+# MeridianJournal 两天压缩 MVP 执行计划
 
-**Window:** 2026-04-06 to 2026-04-07  
-**Mode:** Scope Reduction (`4B` locked)  
-**Hard goal:** Ship evidence of repeatable content -> replay -> decision loop.
+**执行窗口：** 2026-04-06 至 2026-04-07  
+**执行模式：** 范围收缩（`4B` 已锁定）  
+**硬目标：** 交付“可重复的内容生产 -> 回测 -> 决策”闭环证据。
 
-## 1) What We Ship In 2 Days
+## 1. 这两天实际交付什么
 
-1. IG: 2 posts total (1/day).
-2. Pinterest: 8 pins total (4/day, derived from IG angle).
-3. Threads: 2 posts total (1/day, derived from IG angle).
-4. Replay: T+2h for both days, plus T+24h for Day 1 content.
-5. Decision artifact: one `2-Day Replay Decision Memo`.
-6. Each publish pack includes both copy and platform-size images.
+1. IG：共 2 条（每天 1 条）
+2. Pinterest：共 8 条 pin（每天 4 条，从 IG 角度拆分）
+3. Threads：共 2 条（每天 1 条，由 IG 主题改写）
+4. Replay：两天都完成 T+2h 回填，且 Day 1 内容完成 T+24h 回填
+5. 决策资产：产出一份 `两天 Replay 决策 memo`
+6. 每个发布包都必须同时包含：
+   - 文案
+   - 符合平台尺寸的图片资产
 
-## 2) Parallel Split
+## 2. 并行分工
 
-### You (parallel track)
+### 你（外部执行线）
 
-1. OpenClaw deployment progress (private-first).
-2. Account opening/setup (IG Business + Threads + platform permissions).
-3. Manual publish actions and URL capture.
+1. 推进 OpenClaw 部署（私有优先）
+2. 完成账号开通与权限检查（IG Business / Threads / Pinterest）
+3. 手动发布内容并记录 URL
 
-### Me (execution track)
+### 我（闭环执行线）
 
-1. Daily publish-ready copy packs.
-2. Replay table structure + data quality checks.
-3. Decision memo draft + next-step strategy recommendations.
-4. Daily Discord command runbook and update templates.
+1. 输出每日可发布内容包
+2. 维护 replay 表结构与数据质量要求
+3. 产出决策 memo 草稿和次日建议
+4. 维护 Discord 指令手册与更新模板
 
-## 3) Hour-by-Hour Runbook (Today 2026-04-06)
+## 3. 今日时间表（2026-04-06）
 
-1. 16:00-16:30  
-   - Finalize Day 2 content pack, UTM links, and image assets.
-2. 16:30-17:00  
-   - Publish IG + Threads + 4 Pinterest pins manually.
-3. 17:00-17:15  
-   - Log post URLs and timestamps.
-4. 19:00-19:15 (T+2h block)  
-   - Fill replay metrics first pass.
-5. 19:15-19:45  
-   - Produce "tomorrow adjustment hints" (hook/CTA/title changes).
+1. 16:00 - 16:30
+   - 完成 Day 2 内容包、UTM 链接和图片资产确认
+2. 16:30 - 17:00
+   - 手动发布 IG + Threads + 4 条 Pinterest
+3. 17:00 - 17:15
+   - 记录发布 URL 与时间戳
+4. 19:00 - 19:15（T+2h）
+   - 回填第一轮 replay 指标
+5. 19:15 - 19:45
+   - 形成“明天要调整什么”的提示
 
-## 4) Hour-by-Hour Runbook (Tomorrow 2026-04-07)
+## 4. 明日时间表（2026-04-07）
 
-1. 10:00-10:30  
-   - Read Day1/Day2 replay signals, finalize Day3 copy + image pack.
-2. 10:30-11:00  
-   - Publish IG + Threads + 4 Pinterest pins manually.
-3. 11:00-11:15  
-   - Log URLs/timestamps.
-4. 13:00-13:15 (T+2h block)  
-   - Fill replay metrics for Day3 content.
-5. 19:00-19:30  
-   - Fill T+24h for Day2 content.
-6. 19:30-20:00  
-   - Write `2-Day Replay Decision Memo`.
+1. 10:00 - 10:30
+   - 读取 Day1 / Day2 的 replay 信号，定 Day3 风格和文案微调
+2. 10:30 - 11:00
+   - 手动发布 IG + Threads + 4 条 Pinterest
+3. 11:00 - 11:15
+   - 补录 URL 与时间戳
+4. 13:00 - 13:15（T+2h）
+   - 回填 Day3 内容的首轮指标
+5. 19:00 - 19:30
+   - 补 Day2 内容的 T+24h 数据
+6. 19:30 - 20:00
+   - 完成 `两天 Replay 决策 memo`
 
-## 5) Success Criteria (Binary)
+## 5. 成功标准（是否完成只有是/否）
 
-1. All 12 content items published with URL records.
-2. Replay table has no missing required fields:
-   - `platform`, `content_id`, `publish_url`, `t_plus_hours`, `impressions`.
-3. One concrete strategy change is made on Day 2 from Day 1 replay.
-4. Decision memo published and shared.
+1. 全部 12 个内容项都已发布且有 URL 记录
+2. replay 表中没有关键字段缺失：
+   - `platform`
+   - `content_id`
+   - `publish_url`
+   - `t_plus_hours`
+   - `impressions`
+3. Day 2 确实根据 Day 1 的回测做出至少 1 条明确策略调整
+4. 决策 memo 已输出并可共享
 
-## 6) Non-Negotiable Constraints
+## 6. 不可谈判的边界
 
-1. No auto-publish work.
-2. No new platform expansion.
-3. No dashboard build.
-4. No blocking on OpenClaw production completion.
+1. 不做自动发布
+2. 不扩新平台
+3. 不做完整数据看板
+4. 不把 OpenClaw 生产完成度作为闭环交付前提

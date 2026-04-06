@@ -1,122 +1,118 @@
-# Meridian Journal Overseas Social Content Factory MVP Design
+# Meridian Journal 海外社媒内容工厂 MVP 设计稿
 
-**Date:** 2026-04-04  
-**Owner:** Meridian Journal (Domino)  
-**Planning window:** 2026-04-04 to 2026-04-08 (5 days, inclusive)  
-**Primary channels:** Instagram, Pinterest, Threads, Discord  
-**Stack decision:** OpenClaw + n8n + Claude  
+**日期：** 2026-04-04  
+**负责人：** Meridian Journal（Domino）  
+**规划窗口：** 2026-04-04 至 2026-04-08（共 5 天）  
+**主渠道：** Instagram、Pinterest、Threads、Discord  
+**技术方案：** OpenClaw + n8n + Claude
 
-## 1. Objective
+## 1. 目标
 
-Build a strict MVP social content factory for Meridian Journal that can:
+为 Meridian Journal 搭建一套严格受控的 MVP 内容工厂，使其能够：
 
-1. Produce insight-driven content decisions daily.
-2. Generate and manage publish-ready assets for IG, Pinterest, and Threads.
-3. Run a full growth replay loop with automated data collection and next-day recommendations.
-4. Keep human-in-the-loop publishing (no auto-publish in MVP).
-5. Keep Codex + Claude collaboration context synchronized via structured daily handoff files.
+1. 每天产出由洞察驱动的内容判断。
+2. 为 IG、Pinterest、Threads 生成并管理可直接发布的素材包。
+3. 跑通增长回测闭环，形成次日优化建议。
+4. 在 MVP 阶段坚持人工发布，不做自动发布。
+5. 通过结构化 handoff 文件，让 Codex 与 Claude 的协作上下文始终同步。
 
-## 2. Locked Decisions (from brainstorming)
+## 2. 已锁定决策（来自前期 brainstorming）
 
-1. Strategy priority: `Insights first`, but still end-to-end operational.
-2. Scope mode: `MVP only`, no feature spillover.
-3. Growth motion: `Organic only` (no paid ads in this sprint).
-4. Channel scope: `Instagram + Pinterest + Threads`.
-5. Audience geography: `North America first`.
-6. KPI mode: `Content asset KPI first`, but must include full growth replay capability.
-7. Execution style: `Dual-track`:
-   - Track A: daily publishing package + manual posting.
-   - Track B: platform integration and replay automation in parallel.
-8. Publishing policy in MVP: `Manual publish only`.
-9. System architecture: `OpenClaw (command/agent layer) + n8n (workflow orchestration) + Claude (analysis/generation)`.
-10. Existing Discord analysis skill must be reused and merged into the unified flow.
+1. 策略优先级：`insights first`，但仍要端到端执行。
+2. 范围模式：只做 `MVP`，防止能力外溢。
+3. 增长方式：`Organic only`，本轮不投广告。
+4. 平台范围：`Instagram + Pinterest + Threads`。
+5. 目标区域：`北美优先`。
+6. KPI 方式：`内容资产 KPI 优先`，但必须具备完整增长回测能力。
+7. 执行形态：`双轨并行`：
+   - A 线：每日内容包与人工发布
+   - B 线：平台接入与回测自动化并行推进
+8. MVP 发布策略：`只做人工发布`。
+9. 系统架构：`OpenClaw（命令与 agent 层） + n8n（编排层） + Claude（分析与生成层）`。
+10. 现有 Discord 分析 skill 必须复用，并并入统一流程。
 
-## 3. MVP Scope and Non-Scope
+## 3. MVP 范围与非范围
 
-### 3.1 In Scope
+### 3.1 范围内
 
-1. Daily insight digestion and topic recommendations.
-2. Daily content package generation:
-   - IG carousel/static post copy package.
-   - Pinterest pin variants derived from IG core angle.
-   - 1 Threads short post per day derived from IG narrative.
-   - Optional IG Story support card/copy when available.
-3. Content management state machine and status tracking.
-4. Daily manual publication workflow with checklist.
-5. Automated replay ingestion:
-   - IG/Pinterest metrics where access is available.
-   - UTM-level traffic signals.
-   - MailerLite and Payhip downstream conversion signals.
-6. Daily replay report pushed to Discord.
-7. Daily context handoff files for Codex + Claude collaboration.
+1. 每日洞察整理与选题建议。
+2. 每日内容包生成：
+   - IG 图文 / carousel 文案包
+   - 从 IG 核心角度拆出的 Pinterest 变体
+   - 每天 1 条由 IG 叙事改写出的 Threads 短帖
+   - 如有余力，可补可选的 IG Story 支撑卡片与文案
+3. 内容管理状态机与状态追踪。
+4. 每日人工发布工作流与 checklist。
+5. 自动回测采集：
+   - 在权限可用范围内采集 IG / Pinterest 指标
+   - UTM 级流量信号
+   - MailerLite 与 Payhip 的下游转化信号
+6. 每日把 replay 报告推送到 Discord。
+7. 为 Codex 与 Claude 协作生成每日 handoff 文件。
 
-### 3.2 Explicitly Out of Scope (MVP guardrails)
+### 3.2 明确不做（MVP 护栏）
 
-1. Full auto-publishing to IG/Pinterest/Threads.
-2. Large BI dashboard productization.
-3. Full competitor crawling platform.
-4. Coze or Dify integration in this 5-day window.
-5. Complex role/permission systems.
-6. Multi-region growth strategy optimization beyond North America.
+1. IG / Pinterest / Threads 的全自动发布。
+2. 大型 BI 看板产品化。
+3. 完整竞品抓取平台。
+4. 在这 5 天内接 Coze 或 Dify。
+5. 复杂角色权限系统。
+6. 北美之外的多区域增长策略优化。
 
-## 4. Target Output (5-day sprint)
+## 4. 5 天冲刺的目标产出
 
-1. IG: 6 posts (high quality, not high frequency).
-2. Pinterest: 16-24 pins.
-3. Threads: 1 short post per day (derived and lightweight).
-4. IG Stories: optional support only (not a core KPI).
-5. Daily replay report with actionable optimization guidance.
-6. One weekly synthesis with "keep / stop / test next" actions, reusable as the recurring weekly template after this sprint.
+1. IG：6 条高质量内容，不追求高频。
+2. Pinterest：16 至 24 条 pins。
+3. Threads：每天 1 条轻量短帖。
+4. IG Stories：只做可选支撑，不作为核心 KPI。
+5. 每日 replay 报告，且要能给出可执行优化建议。
+6. 一份周度综合结论：`keep / stop / test next`，作为后续周更模板。
 
-## 5. System Architecture (MVP)
+## 5. MVP 系统架构
 
 ```text
-Discord (#mj-command / #mj-insights / #mj-content / #mj-replay)
+Discord（#mj-command / #mj-insights / #mj-content / #mj-replay）
     ->
-OpenClaw command router + agent prompts
+OpenClaw 命令路由与 agent 提示
     ->
-Claude reasoning (insight extraction / topic analysis / content draft / replay interpretation)
+Claude 推理层（洞察提炼 / 选题分析 / 内容草稿 / 回测解释）
     ->
-n8n deterministic workflows (schedule / webhook / ETL / retries / alerts)
+n8n 确定性工作流（定时 / webhook / ETL / 重试 / 告警）
     ->
-Content Manager (single source of truth for content item states)
+Content Manager（内容状态单一真相源）
     ->
-Human manual publish to IG / Pinterest / Threads
+人工发布到 IG / Pinterest / Threads
     ->
-Metrics Collector (platform + UTM + MailerLite + Payhip)
+Metrics Collector（平台数据 + UTM + MailerLite + Payhip）
     ->
-Replay Analyzer output to Discord + Daily Decision Context
+Replay Analyzer 输出到 Discord + Daily Decision Context
 ```
 
-### 5.1 Responsibility Split
+### 5.1 职责分工
 
-1. OpenClaw: command intake, intent routing, AI task dispatch, response formatting to Discord.
-2. Claude: analysis and generation quality.
-3. n8n: schedule/webhook orchestration, data pulls, retries, error alerts, structured persistence.
-4. Content Manager: item status lifecycle and metadata consistency.
-5. Human (Domino): final publish action and final approval gate.
+1. OpenClaw：接收命令、判断意图、分发 AI 任务、把结果格式化回 Discord。
+2. Claude：保证分析与生成质量。
+3. n8n：定时 / webhook / 数据拉取 / 重试 / 告警 / 结构化落库。
+4. Content Manager：维护内容状态生命周期与元数据一致性。
+5. 人（Domino）：最终审核与人工发布。
 
-## 6. Content Factory Nodes (End-to-End)
+## 6. 内容工厂节点（端到端）
 
 1. `Insight Node`
-   - Inputs: brand context, prior performance, selected account/topic analysis, platform trends.
-   - Output: daily insight digest + ranked topic candidates.
-
+   - 输入：品牌背景、既有表现、账号 / 选题分析结果、平台趋势
+   - 输出：每日洞察摘要与排序后的候选选题
 2. `Generation Node`
-   - Inputs: approved topic brief.
-   - Output: IG core post package + Pinterest variants + Threads derivative.
-
+   - 输入：已批准的 topic brief
+   - 输出：IG 主内容包 + Pinterest 变体 + Threads 改写稿
 3. `Management Node`
-   - Maintains status, versions, metadata tags, publish checklist.
-
+   - 维护状态、版本、元数据标签、发布 checklist
 4. `Distribution Node`
-   - Manual publish execution with checklist and timestamp logging.
-
+   - 执行人工发布，记录时间戳与链接
 5. `Replay Node`
-   - Pulls metrics and conversion signals.
-   - Produces scorecard + next-day recommendations.
+   - 拉取指标与转化信号
+   - 输出记分卡与次日建议
 
-## 7. Content State Machine
+## 7. 内容状态机
 
 ```text
 IDEA_CAPTURED
@@ -131,23 +127,23 @@ IDEA_CAPTURED
 -> ITERATED | ARCHIVED
 ```
 
-### 7.1 Hard Gates
+### 7.1 硬闸门
 
-1. No generation without `BRIEF_READY`.
-2. No publish action without `QA_PASSED` and `APPROVED`.
-3. No next-round reuse without `REPLAY_ANALYZED`.
-4. `SCHEDULED` means "queued with a planned manual posting slot" (not automated platform scheduling).
+1. 没有 `BRIEF_READY` 不允许开始生成。
+2. 没有 `QA_PASSED` 与 `APPROVED` 不允许发布。
+3. 没有 `REPLAY_ANALYZED` 不允许复用到下一轮。
+4. `SCHEDULED` 在这里表示“已经安排了人工发布时间槽位”，不是自动定时发布。
 
-## 8. Discord Operating Model
+## 8. Discord 运行模型
 
-### 8.1 Channels
+### 8.1 频道
 
-1. `#mj-command`: operator commands and approvals.
-2. `#mj-insights`: daily insight feed.
-3. `#mj-content`: content package review and publish checklist.
-4. `#mj-replay`: replay metrics, findings, and next-day actions.
+1. `#mj-command`：操作命令与审批
+2. `#mj-insights`：每日洞察流
+3. `#mj-content`：内容包审核与发布 checklist
+4. `#mj-replay`：回测数据、发现、次日动作
 
-### 8.2 MVP Command Surface (unified)
+### 8.2 MVP 命令面
 
 1. `/analyze-topic <topic>`
 2. `/analyze-account <handle_or_url>`
@@ -156,11 +152,11 @@ IDEA_CAPTURED
 5. `/replay-daily`
 6. `/handoff-context`
 
-Existing manual analysis skill output must map into this same command surface and status flow.
+现有的手动分析 skill 输出，必须映射到这一套统一命令面和状态流中。
 
-## 9. Data Contract (MVP JSON)
+## 9. 数据契约（MVP JSON）
 
-Each event payload should include:
+每条事件 payload 建议至少包含：
 
 1. `task_id`
 2. `content_id`
@@ -171,7 +167,7 @@ Each event payload should include:
 7. `status`
 8. `version`
 
-Core event types:
+核心事件类型：
 
 1. `analysis.request`
 2. `analysis.result`
@@ -182,101 +178,73 @@ Core event types:
 7. `replay.decision`
 8. `context.handoff`
 
-## 10. 5-Day Execution Plan
+## 10. 5 天执行计划
 
-### Day 1 (2026-04-04)
+### Day 1（2026-04-04）
 
-1. Set Discord channel structure and command routing.
-2. Connect existing manual analysis skill into unified flow.
-3. Bootstrap content manager with state machine fields.
-4. Deliver first daily package for manual posting.
+1. 搭起 Discord 频道结构与命令路由。
+2. 把现有手动分析 skill 接入统一流程。
+3. 初始化内容状态机字段。
+4. 交付第一批人工发布内容包。
 
-### Day 2 (2026-04-05)
+### Day 2（2026-04-05）
 
-1. Enable n8n ingestion for available platform and conversion sources.
-2. Generate first automated replay report.
-3. Continue daily package output and manual publish.
+1. 开始接可用的平台与转化数据入口。
+2. 输出第一版自动 replay 报告。
+3. 持续每日内容包与人工发布。
 
-### Day 3 (2026-04-06)
+### Day 3（2026-04-06）
 
-1. Stabilize dual-track operations.
-2. Run first clear "what works / what underperforms" decision pass.
-3. Execute one IG double-post day if content quality is preserved.
+1. 稳定双轨并行操作。
+2. 跑出第一次“什么有效 / 什么低效”的明确判断。
+3. 如果内容质量允许，执行一次 IG 双更。
 
-### Day 4 (2026-04-07)
+### Day 4（2026-04-07）
 
-1. Apply replay-driven optimization to hooks, CTA, and packaging.
-2. Version content strategy assumptions explicitly (v1 to v2).
-3. Maintain daily package and replay cadence.
+1. 用 replay 结果调整钩子、CTA 与内容包装。
+2. 明确版本迭代（v1 -> v2）。
+3. 继续保持每日内容包与 replay 节奏。
 
-### Day 5 (2026-04-08)
+### Day 5（2026-04-08）
 
-1. Deliver final sprint-day package.
-2. Publish weekly synthesis report:
+1. 交付本轮最后一天内容包。
+2. 发布周度综合报告：
    - Keep doing
    - Stop doing
    - Next tests
-3. Freeze MVP SOP for next cycle continuation.
+3. 固化 MVP 的 SOP，供下轮延续。
 
-## 11. Acceptance Criteria
+## 11. 验收标准
 
-MVP is considered complete when all are true:
+满足以下条件即视为 MVP 完成：
 
-1. Content output target is achieved:
-   - IG 6 posts, Pinterest 16-24 pins, Threads daily post package.
-2. Daily replay reports are automatically delivered to Discord.
-3. At least one verified optimization cycle has happened:
-   - replay finding -> strategy adjustment -> next-day execution.
-4. Existing manual analysis skill is integrated into unified command + state flow.
-5. No auto-publish capability is implemented in this sprint.
-6. IG Stories are optional support content and do not block MVP acceptance.
+1. 内容产出达标：
+   - IG 6 条，Pinterest 16 至 24 条，Threads 每日内容包
+2. 每日 replay 报告能自动发到 Discord
+3. 至少发生一次已验证的优化闭环：
+   - replay 发现 -> 策略调整 -> 次日执行
+4. 现有手动分析 skill 已并入统一命令与状态流
+5. 本轮没有实现自动发布能力
+6. IG Stories 仅作辅助，不阻塞 MVP 验收
 
-## 12. Risks and Mitigations
+## 12. 风险与应对
 
-1. **IG business/API readiness risk**
-   - Mitigation: dual-track execution; do not block package production or manual publish.
+1. **IG Business / API 就绪风险**
+   - 应对：双轨推进，内容包生产与人工发布不被阻塞。
+2. **范围膨胀风险**
+   - 应对：用明确非范围清单做闸门，新需求先过 MVP 判断。
+3. **平台数据缺失风险**
+   - 应对：在 replay 输出中标注可信度，必要时允许人工补录。
+4. **工具链复杂度风险**
+   - 应对：本轮只保留 OpenClaw + n8n + Claude，不再加额外平台。
 
-2. **Scope creep risk**
-   - Mitigation: explicit non-scope list; any new request evaluated against MVP gate.
+## 13. 测试与运行检查
 
-3. **Data gaps across platforms**
-   - Mitigation: mark confidence level in replay output; use fallback manual input where needed.
-
-4. **Toolchain complexity risk**
-   - Mitigation: keep only OpenClaw + n8n + Claude in this sprint; no extra workflow platforms.
-
-## 13. Testing and Operational Checks (MVP)
-
-1. Command tests:
-   - Every command returns a deterministic response format.
-
-2. State transition tests:
-   - Invalid state jumps are rejected and logged.
-
-3. Replay pipeline tests:
-   - Missing fields, empty metrics, and API failures produce visible alerts.
-
-4. Daily run test:
-   - One complete dry-run from `analysis.request` to `context.handoff`.
-
-## 14. Context Collaboration Protocol (Codex + Claude)
-
-Every day produce two files:
-
-1. `Daily-Run-Context-YYYY-MM-DD.md`
-   - What ran, what published, what failed, what changed.
-
-2. `Decision-Context-YYYY-MM-DD.md`
-   - Core decisions, rationale, open risks, next-day priorities.
-
-These files are the canonical handoff artifacts for cross-agent continuity.
-
-## 15. CEO-Review Lens Applied (for this MVP)
-
-1. Selected mode for this sprint: `Scope Reduction discipline`.
-2. Strategic principle: build only the smallest closed loop that can be repeated daily.
-3. Immediate 10x ideas are intentionally deferred until replay data proves core loop stability.
-
-## 16. Next Step (after spec approval)
-
-If this spec is approved by user review, the next action is to create an implementation plan via `writing-plans` workflow.
+1. 命令测试：
+   - 每条命令都返回确定性的结构化结果。
+2. 状态迁移测试：
+   - 非法状态跳转必须被拒绝并记录。
+3. Replay 流水线测试：
+   - 缺字段、空指标、API 失败都必须给出可见告警。
+4. 每日 dry-run：
+   - 至少跑一次从 `analysis.request` 到 `context.handoff` 的完整闭环。
