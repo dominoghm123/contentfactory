@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Loop Console</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Manrope:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+    :root {
+      --ink: #0b0a0a;
+      --paper: #ece7dc;
+      --steel: #9f988a;
+      --rust: #be4d2c;
+      --fog: #1b1918;
+      --ok: #4fb08d;
+      --warn: #d8a13f;
+      --bad: #cb4d4d;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(190, 77, 44, 0.15), transparent 40%),
+        radial-gradient(circle at 88% 86%, rgba(236, 231, 220, 0.08), transparent 35%),
+        linear-gradient(140deg, #070707 0%, #121010 55%, #141212 100%);
+      font-family: "Manrope", "Helvetica Neue", sans-serif;
+      min-height: 100vh;
+    }
+
+    .grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.15;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.02) 0 1px,
+          rgba(0, 0, 0, 0.02) 1px 2px
+        );
+      mix-blend-mode: soft-light;
+      z-index: 1;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: min(1240px, 92vw);
+      margin: 24px auto 44px;
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .card {
+      border: 1px solid rgba(236, 231, 220, 0.2);
+      background: linear-gradient(145deg, rgba(24, 20, 18, 0.88), rgba(10, 8, 8, 0.9));
+      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 18px;
+      overflow: hidden;
+      animation: rise 0.7s ease both;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(18px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero {
+      grid-column: 1 / -1;
+      padding: 26px 26px 20px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(115deg, rgba(190, 77, 44, 0.2), transparent 58%);
+      z-index: -1;
+    }
+
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--steel);
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 8px 0 10px;
+      line-height: 1.02;
+      font-family: "Bodoni Moda", Georgia, serif;
+      font-size: clamp(30px, 5vw, 60px);
+      font-weight: 800;
+      max-width: 880px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #d3ccbd;
+      max-width: 900px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      border: 1px solid rgba(236, 231, 220, 0.2);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      color: #ddd5c7;
+      background: rgba(12, 11, 10, 0.6);
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .section-title {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--steel);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .pipeline {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+    }
+
+    .step {
+      padding: 12px;
+      border: 1px solid rgba(236, 231, 220, 0.18);
+      background: rgba(8, 7, 7, 0.45);
+      border-radius: 10px;
+      min-height: 88px;
+    }
+
+    .step .n {
+      color: var(--rust);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .step .t {
+      font-size: 14px;
+      color: #ebe4d7;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .board {
+      grid-column: 1 / span 8;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .lane {
+      border: 1px solid rgba(236, 231, 220, 0.16);
+      border-radius: 10px;
+      padding: 10px;
+      background: rgba(10, 9, 9, 0.55);
+    }
+
+    .lane h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    .ticket {
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: rgba(236, 231, 220, 0.06);
+      border: 1px solid rgba(236, 231, 220, 0.12);
+      font-size: 13px;
+    }
+
+    .ticket small {
+      display: block;
+      color: var(--steel);
+      margin-top: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+    }
+
+    .ops {
+      grid-column: 9 / -1;
+    }
+
+    .checklist {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.65;
+      color: #ddd4c5;
+      font-size: 14px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .legend span {
+      font-size: 11px;
+      font-family: "IBM Plex Mono", monospace;
+      border-radius: 999px;
+      padding: 4px 9px;
+      border: 1px solid rgba(236, 231, 220, 0.2);
+    }
+
+    .assets {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+    }
+
+    .asset {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(236, 231, 220, 0.2);
+      background: #090808;
+    }
+
+    .asset img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .asset p {
+      margin: 0;
+      padding: 8px;
+      font-size: 11px;
+      font-family: "IBM Plex Mono", monospace;
+      color: #cdc5b6;
+      border-top: 1px solid rgba(236, 231, 220, 0.15);
+    }
+
+    .replay {
+      grid-column: 1 / span 7;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .bar-wrap {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(236, 231, 220, 0.12);
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d06a49, #f0c17b);
+      width: 0;
+      transition: width 0.8s ease;
+    }
+
+    .decision {
+      grid-column: 8 / -1;
+    }
+
+    .decision h3 {
+      margin: 2px 0 8px;
+      font-family: "Bodoni Moda", Georgia, serif;
+      font-size: 22px;
+    }
+
+    .decision ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.6;
+      color: #dbd3c4;
+      font-size: 14px;
+    }
+
+    .stamp {
+      margin-top: 14px;
+      display: inline-block;
+      border: 1px solid var(--rust);
+      color: #f0cdbf;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(190, 77, 44, 0.15);
+    }
+
+    @media (max-width: 980px) {
+      .pipeline,
+      .board,
+      .assets,
+      .replay,
+      .decision,
+      .ops {
+        grid-column: 1 / -1;
+      }
+
+      .pipeline {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+      }
+
+      .board {
+        grid-template-columns: 1fr;
+      }
+
+      .assets {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body class="grain">
+  <main class="wrap">
+    <section class="card hero">
+      <div class="kicker">MeridianJournal / Loop Console / Demo Ready</div>
+      <h1>Content Production -> Management -> Manual Distribution -> Replay</h1>
+      <p>
+        This console is the two-day proof-loop interface. Distribution remains manual in MVP.
+        Automation status is shown explicitly as "pending online". The objective is evidence-quality
+        iteration: publish, capture, decide, then improve next cycle.
+      </p>
+      <div class="meta">
+        <span class="pill">Owner: Domino + Codex + ClaudeCode</span>
+        <span class="pill">Window: 2026-04-06 -> 2026-04-07</span>
+        <span class="pill">Mode: Scope Reduction</span>
+      </div>
+    </section>
+
+    <section class="card pipeline">
+      <article class="step">
+        <div class="n">01 / Production</div>
+        <div class="t">Brief -> Hook -> Cover -> Caption -> UTM package</div>
+      </article>
+      <article class="step">
+        <div class="n">02 / Management</div>
+        <div class="t">Status + owner + risk + proof path on Project board</div>
+      </article>
+      <article class="step">
+        <div class="n">03 / Distribution</div>
+        <div class="t">Manual publish today / auto-publish pending online</div>
+      </article>
+      <article class="step">
+        <div class="n">04 / Replay</div>
+        <div class="t">T+2h / T+24h metrics -> decision memo -> next test</div>
+      </article>
+    </section>
+
+    <section class="card board">
+      <div class="section-title">Parallel Work Board</div>
+      <article class="lane">
+        <h3>Doing (You)</h3>
+        <div class="ticket">OpenClaw private deploy + auth hardening<small>ops / high risk</small></div>
+        <div class="ticket">IG Business + Threads + Pinterest permission checks<small>accounts / blocker</small></div>
+      </article>
+      <article class="lane">
+        <h3>Doing (Codex)</h3>
+        <div class="ticket">v3 copy + image pack generation<small>content / ready</small></div>
+        <div class="ticket">Replay QA + decision memo draft<small>data / tonight</small></div>
+      </article>
+      <article class="lane">
+        <h3>Review (ClaudeCode + You)</h3>
+        <div class="ticket">Cover language + tone coherence review<small>strategy / pending</small></div>
+        <div class="ticket">Tomorrow demo narrative sequence<small>demo / pending</small></div>
+      </article>
+    </section>
+
+    <section class="card ops">
+      <div class="section-title">Operator Checklist</div>
+      <ol class="checklist">
+        <li>Publish <strong>IG</strong> post and log URL within 10 minutes.</li>
+        <li>Publish <strong>4 Pinterest</strong> pins with UTM links preserved.</li>
+        <li>Publish <strong>Threads</strong> derivative post.</li>
+        <li>Fill replay rows at <strong>T+2h</strong> and mark missing fields immediately.</li>
+      </ol>
+      <div class="legend">
+        <span style="color: var(--ok)">READY</span>
+        <span style="color: var(--warn)">MANUAL</span>
+        <span style="color: var(--bad)">BLOCKER</span>
+      </div>
+    </section>
+
+    <section class="card assets">
+      <div class="section-title">Current Asset Deck (Day 2)</div>
+      <article class="asset">
+        <img src="../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_01.png" alt="IG slide 1">
+        <p>ig_post_02_slide_01</p>
+      </article>
+      <article class="asset">
+        <img src="../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_02.png" alt="IG slide 2">
+        <p>ig_post_02_slide_02</p>
+      </article>
+      <article class="asset">
+        <img src="../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_03.png" alt="IG slide 3">
+        <p>ig_post_02_slide_03</p>
+      </article>
+      <article class="asset">
+        <img src="../../day2/content-pack/assets/2026-04-06/pin_05.png" alt="Pin 05">
+        <p>pin_05</p>
+      </article>
+      <article class="asset">
+        <img src="../../day2/content-pack/assets/2026-04-06/pin_06.png" alt="Pin 06">
+        <p>pin_06</p>
+      </article>
+      <article class="asset">
+        <img src="../../day2/content-pack/assets/2026-04-06/pin_07.png" alt="Pin 07">
+        <p>pin_07</p>
+      </article>
+    </section>
+
+    <section class="card replay">
+      <div class="section-title">Replay Snapshot (Demo Data)</div>
+      <div class="bars" id="bars"></div>
+    </section>
+
+    <section class="card decision">
+      <div class="section-title">Decision Output</div>
+      <h3>Keep / Stop / Test Next</h3>
+      <ul>
+        <li><strong>Keep:</strong> contrarian headline + systems lens framing.</li>
+        <li><strong>Stop:</strong> dual CTA in single caption block.</li>
+        <li><strong>Test next:</strong> one utility-first hook vs one interpretation-first hook.</li>
+        <li><strong>Pending online:</strong> auto-distribution module (manual mode for MVP).</li>
+      </ul>
+      <span class="stamp">MVP Manual Distribution Active</span>
+    </section>
+  </main>
+
+  <script>
+    const metrics = [
+      { label: "IG Engagement", value: 74 },
+      { label: "Pinterest CTR", value: 62 },
+      { label: "Threads Reply Rate", value: 41 },
+      { label: "Replay Completeness", value: 83 }
+    ];
+
+    const bars = document.getElementById("bars");
+    metrics.forEach((m, i) => {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML = `
+        <span>${m.label}</span>
+        <div class="bar-wrap"><div class="bar" style="width:${m.value}%"></div></div>
+        <strong>${m.value}%</strong>
+      `;
+      row.style.animation = `rise 0.6s ease ${0.1 + i * 0.08}s both`;
+      bars.appendChild(row);
+    });
+  </script>
+</body>
+</html>
+
