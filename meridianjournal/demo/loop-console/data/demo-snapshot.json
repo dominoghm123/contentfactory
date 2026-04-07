@@ -1,0 +1,2056 @@
+{
+  "generatedAt": "2026-04-07T21:51:11",
+  "summary": {
+    "pending": 0,
+    "risk": 2,
+    "completed": 2,
+    "activeCampaign": "day3_interpretive_travel",
+    "window": "2026-04-06 -> 2026-04-07",
+    "lastUpdated": "2026-04-06 15:57"
+  },
+  "modules": [
+    {
+      "id": "production",
+      "label": "01 内容生产",
+      "status": "completed",
+      "counts": {
+        "completed": 12,
+        "pending": 0,
+        "risk": 0
+      },
+      "summary": "内容包、封面、文案与图片资产已经成型，当前重点是维持产出连续性。"
+    },
+    {
+      "id": "management",
+      "label": "02 内容管理",
+      "status": "completed",
+      "counts": {
+        "completed": 12,
+        "pending": 0,
+        "risk": 0
+      },
+      "summary": "标签树与对象元数据已进入 MVP，可视化梳理内容对象和存储格式。"
+    },
+    {
+      "id": "distribution",
+      "label": "03 内容分发",
+      "status": "risk",
+      "counts": {
+        "completed": 0,
+        "pending": 0,
+        "risk": 12
+      },
+      "summary": "当前仍为手动分发模式，发布 URL 和时间戳回填是主要风险源。"
+    },
+    {
+      "id": "replay",
+      "label": "04 数据回测",
+      "status": "risk",
+      "counts": {
+        "completed": 0,
+        "pending": 0,
+        "risk": 12
+      },
+      "summary": "真实 CSV 已接入，但当前关键字段缺失，结论可信度仍偏低。"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "ig_post_03",
+      "title": "最新 IG 图文",
+      "platform": "instagram",
+      "type": "content",
+      "runDate": "2026-04-07",
+      "status": "completed",
+      "summary": "Good trips start before the flight.",
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_01.png",
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_02.png",
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_03.png"
+      ],
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md"
+      ],
+      "route": "production",
+      "targetId": "ig_post_03"
+    },
+    {
+      "id": "pins_2026-04-07",
+      "title": "最新 Pinterest Pins",
+      "platform": "pinterest",
+      "type": "content",
+      "runDate": "2026-04-07",
+      "status": "completed",
+      "summary": "4 条 pin 已生成，等待发布与回填。",
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-07/pin_09.png",
+        "../../day2/content-pack/assets/2026-04-07/pin_10.png",
+        "../../day2/content-pack/assets/2026-04-07/pin_11.png",
+        "../../day2/content-pack/assets/2026-04-07/pin_12.png"
+      ],
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md"
+      ],
+      "route": "production",
+      "targetId": "pin_09"
+    },
+    {
+      "id": "threads_post_03",
+      "title": "最新 Threads 文案",
+      "platform": "threads",
+      "type": "content",
+      "runDate": "2026-04-07",
+      "status": "completed",
+      "summary": "Travel gets better when you stop chasing spots and start reading systems.",
+      "assetPaths": [],
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md"
+      ],
+      "route": "production",
+      "targetId": "threads_post_03"
+    },
+    {
+      "id": "replay-log",
+      "title": "当前 Replay CSV",
+      "platform": "system",
+      "type": "doc",
+      "runDate": "2026-04-07",
+      "status": "risk",
+      "summary": "真实 replay 表已接入，但 publish_url 与关键指标仍缺失。",
+      "assetPaths": [],
+      "sourceDocs": [
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "route": "replay",
+      "targetId": ""
+    },
+    {
+      "id": "replay-memo-template",
+      "title": "决策 Memo 模板",
+      "platform": "system",
+      "type": "doc",
+      "runDate": "2026-04-07",
+      "status": "pending",
+      "summary": "当前仍是模板，待真实数据回填后转为正式 memo。",
+      "assetPaths": [],
+      "sourceDocs": [
+        "meridianjournal/day2/replay/2026-04-07-2day-replay-decision-memo-template.md"
+      ],
+      "sourceHrefs": [
+        "../../day2/replay/2026-04-07-2day-replay-decision-memo-template.md"
+      ],
+      "route": "replay",
+      "targetId": ""
+    },
+    {
+      "id": "pack_2026-04-07",
+      "title": "最新内容包",
+      "platform": "system",
+      "type": "doc",
+      "runDate": "2026-04-07",
+      "status": "completed",
+      "summary": "Travel is interpretation, not just consumption.",
+      "assetPaths": [],
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md"
+      ],
+      "route": "production",
+      "targetId": "ig_post_03"
+    }
+  ],
+  "items": [
+    {
+      "contentId": "ig_post_02",
+      "platform": "instagram",
+      "assetType": "ig_post",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day2_city_systems",
+      "version": "v2",
+      "title": "A city is a system, not a checklist.",
+      "summary": "Most travel feeds optimize for location count.",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_01.png",
+        "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_02.png",
+        "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_03.png",
+        "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_04.png",
+        "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_05.png",
+        "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_06.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_01.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_02.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_03.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_04.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_05.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_06.png"
+      ],
+      "narrative": {
+        "coreAngle": "Don't collect spots. Read systems.",
+        "hook": "A city is a system, not a checklist.",
+        "caption": "Most travel feeds optimize for location count.\nMeridian Journal optimizes for city legibility.\nShanghai is a strong example: what looks aesthetic on the surface is often a deeper system of taste, memory, and social rhythm.\nIf you're planning a trip and want to understand the city before arriving, our Shanghai playbook is live.",
+        "cta": "From Alleys to Aesthetics — link in bio"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "instagram"
+        ],
+        "内容对象": [
+          "ig_post"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day2_city_systems",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "pin_05",
+      "platform": "pinterest",
+      "assetType": "pin",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day2_city_systems",
+      "version": "v2",
+      "title": "A City Is a System, Not a Checklist",
+      "summary": "product UTM with `utm_source=pinterest&utm_content=pin_05`",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-06/pin_05.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-06/pin_05.png"
+      ],
+      "narrative": {
+        "coreAngle": "Don't collect spots. Read systems.",
+        "hook": "A City Is a System, Not a Checklist",
+        "caption": "product UTM with `utm_source=pinterest&utm_content=pin_05`",
+        "cta": "Open linked playbook or newsletter"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "pinterest"
+        ],
+        "内容对象": [
+          "pin"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day2_city_systems",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "pin_06",
+      "platform": "pinterest",
+      "assetType": "pin",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day2_city_systems",
+      "version": "v2",
+      "title": "How to Read Shanghai Before You Land",
+      "summary": "product UTM with `utm_content=pin_06`",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-06/pin_06.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-06/pin_06.png"
+      ],
+      "narrative": {
+        "coreAngle": "Don't collect spots. Read systems.",
+        "hook": "How to Read Shanghai Before You Land",
+        "caption": "product UTM with `utm_content=pin_06`",
+        "cta": "Open linked playbook or newsletter"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "pinterest"
+        ],
+        "内容对象": [
+          "pin"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day2_city_systems",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "pin_07",
+      "platform": "pinterest",
+      "assetType": "pin",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day2_city_systems",
+      "version": "v2",
+      "title": "Travel Better by Reading Local Logic",
+      "summary": "product UTM with `utm_content=pin_07`",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-06/pin_07.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-06/pin_07.png"
+      ],
+      "narrative": {
+        "coreAngle": "Don't collect spots. Read systems.",
+        "hook": "Travel Better by Reading Local Logic",
+        "caption": "product UTM with `utm_content=pin_07`",
+        "cta": "Open linked playbook or newsletter"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "pinterest"
+        ],
+        "内容对象": [
+          "pin"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day2_city_systems",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "pin_08",
+      "platform": "pinterest",
+      "assetType": "pin",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day2_city_systems",
+      "version": "v2",
+      "title": "Shanghai Playbook for Cultural Travelers",
+      "summary": "newsletter UTM with `utm_content=pin_08`",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-06/pin_08.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-06/pin_08.png"
+      ],
+      "narrative": {
+        "coreAngle": "Don't collect spots. Read systems.",
+        "hook": "Shanghai Playbook for Cultural Travelers",
+        "caption": "newsletter UTM with `utm_content=pin_08`",
+        "cta": "Open linked playbook or newsletter"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "pinterest"
+        ],
+        "内容对象": [
+          "pin"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day2_city_systems",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "threads_post_02",
+      "platform": "threads",
+      "assetType": "threads_post",
+      "storageFormat": "md",
+      "storageFormats": [
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console"
+      ],
+      "campaign": "day2_city_systems",
+      "version": "v2",
+      "title": "A useful travel question:",
+      "summary": "A useful travel question:",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [],
+      "assetRepoPaths": [],
+      "narrative": {
+        "coreAngle": "Don't collect spots. Read systems.",
+        "hook": "A useful travel question:",
+        "caption": "A useful travel question:\nWhat system created this place?\nNot just: what should I consume here?\nThat's the lens behind Meridian Journal.",
+        "cta": "Drive readers back to the playbook / newsletter ecosystem"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "threads"
+        ],
+        "内容对象": [
+          "threads_post"
+        ],
+        "资产格式": [
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console"
+        ],
+        "业务字段": [
+          "campaign:day2_city_systems",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "ig_post_03",
+      "platform": "instagram",
+      "assetType": "ig_post",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day3_interpretive_travel",
+      "version": "v2",
+      "title": "Good trips start before the flight.",
+      "summary": "Meridian Journal is built for travelers who want context, not only coordinates.",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_01.png",
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_02.png",
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_03.png",
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_04.png",
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_05.png",
+        "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_06.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_01.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_02.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_03.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_04.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_05.png",
+        "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_06.png"
+      ],
+      "narrative": {
+        "coreAngle": "Travel is interpretation, not just consumption.",
+        "hook": "Good trips start before the flight.",
+        "caption": "Meridian Journal is built for travelers who want context, not only coordinates.\nBefore you book your daily route, build a lens:\n- What desire does this place express?\n- What system keeps it alive?\n- What does local behavior reveal?\nThis is how a short trip can still become a deep one.",
+        "cta": "Read the Shanghai playbook — link in bio"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "instagram"
+        ],
+        "内容对象": [
+          "ig_post"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day3_interpretive_travel",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "pin_09",
+      "platform": "pinterest",
+      "assetType": "pin",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day3_interpretive_travel",
+      "version": "v2",
+      "title": "Good Trips Start Before the Flight",
+      "summary": "product UTM with `utm_source=pinterest&utm_content=pin_09`",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-07/pin_09.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-07/pin_09.png"
+      ],
+      "narrative": {
+        "coreAngle": "Travel is interpretation, not just consumption.",
+        "hook": "Good Trips Start Before the Flight",
+        "caption": "product UTM with `utm_source=pinterest&utm_content=pin_09`",
+        "cta": "Open linked playbook or newsletter"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "pinterest"
+        ],
+        "内容对象": [
+          "pin"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day3_interpretive_travel",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "pin_10",
+      "platform": "pinterest",
+      "assetType": "pin",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day3_interpretive_travel",
+      "version": "v2",
+      "title": "How to Build a City Lens Before You Travel",
+      "summary": "product UTM with `utm_content=pin_10`",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-07/pin_10.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-07/pin_10.png"
+      ],
+      "narrative": {
+        "coreAngle": "Travel is interpretation, not just consumption.",
+        "hook": "How to Build a City Lens Before You Travel",
+        "caption": "product UTM with `utm_content=pin_10`",
+        "cta": "Open linked playbook or newsletter"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "pinterest"
+        ],
+        "内容对象": [
+          "pin"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day3_interpretive_travel",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "pin_11",
+      "platform": "pinterest",
+      "assetType": "pin",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day3_interpretive_travel",
+      "version": "v2",
+      "title": "Interpretive Travel in Shanghai",
+      "summary": "product UTM with `utm_content=pin_11`",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-07/pin_11.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-07/pin_11.png"
+      ],
+      "narrative": {
+        "coreAngle": "Travel is interpretation, not just consumption.",
+        "hook": "Interpretive Travel in Shanghai",
+        "caption": "product UTM with `utm_content=pin_11`",
+        "cta": "Open linked playbook or newsletter"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "pinterest"
+        ],
+        "内容对象": [
+          "pin"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day3_interpretive_travel",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "pin_12",
+      "platform": "pinterest",
+      "assetType": "pin",
+      "storageFormat": "png",
+      "storageFormats": [
+        "png",
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack/assets",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console",
+        "day2/content-pack/assets"
+      ],
+      "campaign": "day3_interpretive_travel",
+      "version": "v2",
+      "title": "Meridian Journal: Research-Led Travel",
+      "summary": "newsletter UTM with `utm_content=pin_12`",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [
+        "../../day2/content-pack/assets/2026-04-07/pin_12.png"
+      ],
+      "assetRepoPaths": [
+        "meridianjournal/day2/content-pack/assets/2026-04-07/pin_12.png"
+      ],
+      "narrative": {
+        "coreAngle": "Travel is interpretation, not just consumption.",
+        "hook": "Meridian Journal: Research-Led Travel",
+        "caption": "newsletter UTM with `utm_content=pin_12`",
+        "cta": "Open linked playbook or newsletter"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "pinterest"
+        ],
+        "内容对象": [
+          "pin"
+        ],
+        "资产格式": [
+          "png",
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console",
+          "day2/content-pack/assets"
+        ],
+        "业务字段": [
+          "campaign:day3_interpretive_travel",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    },
+    {
+      "contentId": "threads_post_03",
+      "platform": "threads",
+      "assetType": "threads_post",
+      "storageFormat": "md",
+      "storageFormats": [
+        "md",
+        "csv",
+        "url"
+      ],
+      "storagePath": "day2/content-pack",
+      "storagePaths": [
+        "day2/content-pack",
+        "day2/replay",
+        "demo/loop-console"
+      ],
+      "campaign": "day3_interpretive_travel",
+      "version": "v2",
+      "title": "Travel gets better when you stop chasing spots and start reading systems.",
+      "summary": "Travel gets better when you stop chasing spots and start reading systems.",
+      "sourceDoc": "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+      "sourceDocs": [
+        "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+        "meridianjournal/day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "sourceHrefs": [
+        "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+        "../../day2/replay/2026-04-06-07-replay-log.csv"
+      ],
+      "assetPaths": [],
+      "assetRepoPaths": [],
+      "narrative": {
+        "coreAngle": "Travel is interpretation, not just consumption.",
+        "hook": "Travel gets better when you stop chasing spots and start reading systems.",
+        "caption": "Travel gets better when you stop chasing spots and start reading systems.\nWhat if your next city trip was guided by interpretation, not checklists?",
+        "cta": "Drive readers back to the playbook / newsletter ecosystem"
+      },
+      "riskFlag": "MISSING_URL",
+      "notes": "",
+      "moduleStatus": {
+        "production": "completed",
+        "management": "completed",
+        "distribution": "risk",
+        "replay": "risk"
+      },
+      "status": "risk",
+      "workflowStage": "REPLAY_READY",
+      "tagValues": {
+        "状态": [
+          "REPLAY_READY"
+        ],
+        "平台": [
+          "threads"
+        ],
+        "内容对象": [
+          "threads_post"
+        ],
+        "资产格式": [
+          "md",
+          "csv",
+          "url"
+        ],
+        "存储位置": [
+          "day2/content-pack",
+          "day2/replay",
+          "demo/loop-console"
+        ],
+        "业务字段": [
+          "campaign:day3_interpretive_travel",
+          "version:v2",
+          "risk_flag:MISSING_URL"
+        ]
+      }
+    }
+  ],
+  "tagTree": [
+    {
+      "group": "状态",
+      "children": [
+        {
+          "label": "REPLAY_READY",
+          "value": "REPLAY_READY"
+        }
+      ]
+    },
+    {
+      "group": "平台",
+      "children": [
+        {
+          "label": "instagram",
+          "value": "instagram"
+        },
+        {
+          "label": "pinterest",
+          "value": "pinterest"
+        },
+        {
+          "label": "threads",
+          "value": "threads"
+        }
+      ]
+    },
+    {
+      "group": "内容对象",
+      "children": [
+        {
+          "label": "ig_post",
+          "value": "ig_post"
+        },
+        {
+          "label": "pin",
+          "value": "pin"
+        },
+        {
+          "label": "threads_post",
+          "value": "threads_post"
+        }
+      ]
+    },
+    {
+      "group": "资产格式",
+      "children": [
+        {
+          "label": "csv",
+          "value": "csv"
+        },
+        {
+          "label": "md",
+          "value": "md"
+        },
+        {
+          "label": "png",
+          "value": "png"
+        },
+        {
+          "label": "url",
+          "value": "url"
+        }
+      ]
+    },
+    {
+      "group": "存储位置",
+      "children": [
+        {
+          "label": "day2/content-pack",
+          "value": "day2/content-pack"
+        },
+        {
+          "label": "day2/content-pack/assets",
+          "value": "day2/content-pack/assets"
+        },
+        {
+          "label": "day2/replay",
+          "value": "day2/replay"
+        },
+        {
+          "label": "demo/loop-console",
+          "value": "demo/loop-console"
+        }
+      ]
+    },
+    {
+      "group": "业务字段",
+      "children": [
+        {
+          "label": "campaign:day2_city_systems",
+          "value": "campaign:day2_city_systems"
+        },
+        {
+          "label": "campaign:day3_interpretive_travel",
+          "value": "campaign:day3_interpretive_travel"
+        },
+        {
+          "label": "risk_flag:MISSING_URL",
+          "value": "risk_flag:MISSING_URL"
+        },
+        {
+          "label": "version:v2",
+          "value": "version:v2"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "build-pack",
+      "module": "production",
+      "label": "生成内容包",
+      "availability": "mvp-readonly",
+      "message": "MVP 中为只读展示，未来会接入真实内容生成链路。"
+    },
+    {
+      "id": "cover-variants",
+      "module": "production",
+      "label": "生成封面变体",
+      "availability": "mvp-readonly",
+      "message": "MVP 中仅展示动作入口，未来会接入封面批量生成。"
+    },
+    {
+      "id": "sync-claude",
+      "module": "production",
+      "label": "同步 Claude 决策",
+      "availability": "future-live",
+      "message": "未来版本会把 ClaudeCode 的策略决策直接挂进生产流。"
+    },
+    {
+      "id": "publish-checklist",
+      "module": "distribution",
+      "label": "生成发布清单",
+      "availability": "mvp-readonly",
+      "message": "MVP 中只展示清单与状态，不会写回数据。"
+    },
+    {
+      "id": "open-pack",
+      "module": "distribution",
+      "label": "打开待发布包",
+      "availability": "mvp-readonly",
+      "message": "MVP 中通过静态文档跳转查看待发布包。"
+    },
+    {
+      "id": "auto-distribute",
+      "module": "distribution",
+      "label": "自动分发（待上线）",
+      "availability": "future-live",
+      "message": "自动分发明确属于下一阶段，当前只保留界面占位。"
+    },
+    {
+      "id": "replay-refresh",
+      "module": "replay",
+      "label": "刷新回测快照",
+      "availability": "mvp-readonly",
+      "message": "MVP 中通过重新生成 demo-snapshot.json 刷新页面数据。"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "账号权限仍在推进",
+      "status": "pending",
+      "detail": "IG Business / Threads / Pinterest 权限核验仍是当前外部依赖。"
+    },
+    {
+      "title": "publish_url 缺失",
+      "status": "risk",
+      "detail": "当前 replay CSV 中所有内容对象仍标记 MISSING_URL。"
+    },
+    {
+      "title": "回测核心指标缺失",
+      "status": "risk",
+      "detail": "impressions / link_clicks 尚未回填，当前结论只能视作低可信度。"
+    },
+    {
+      "title": "自动分发待上线",
+      "status": "pending",
+      "detail": "MVP 明确保持手动分发，自动动作只保留准操作入口。"
+    }
+  ],
+  "views": {
+    "production": {
+      "packs": [
+        {
+          "runDate": "2026-04-06",
+          "version": "v2",
+          "coreAngle": "Don't collect spots. Read systems.",
+          "sourceDoc": "meridianjournal/day2/content-pack/2026-04-06-social-pack-v2.md",
+          "sourceHref": "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+          "ig": {
+            "contentId": "ig_post_02",
+            "title": "A city is a system, not a checklist.",
+            "hook": "A city is a system, not a checklist.",
+            "cta": "From Alleys to Aesthetics — link in bio",
+            "slides": [
+              "A city is a system, not a checklist.",
+              "Top lists tell you where to go. They rarely tell you why places matter.",
+              "In Shanghai, atmosphere is an economic signal.",
+              "Old streets are not background; they are cultural infrastructure.",
+              "When you notice small systems, the city becomes legible.",
+              "From Alleys to Aesthetics — link in bio"
+            ],
+            "caption": "Most travel feeds optimize for location count.\nMeridian Journal optimizes for city legibility.\nShanghai is a strong example: what looks aesthetic on the surface is often a deeper system of taste, memory, and social rhythm.\nIf you're planning a trip and want to understand the city before arriving, our Shanghai playbook is live.",
+            "hashtags": [
+              "#ShanghaiTravel #UrbanCulture #CulturalTravel #TravelResearch #CityGuide #TravelAesthetics #MeridianJournal"
+            ],
+            "assetPaths": [
+              "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_01.png",
+              "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_02.png",
+              "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_03.png",
+              "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_04.png",
+              "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_05.png",
+              "../../day2/content-pack/assets/2026-04-06/ig_post_02_slide_06.png"
+            ],
+            "assetRepoPaths": [
+              "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_01.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_02.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_03.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_04.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_05.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-06/ig_post_02_slide_06.png"
+            ],
+            "productUrl": "https://payhip.com/MeridianJournal?utm_source=instagram&utm_medium=social&utm_campaign=day2_city_systems&utm_content=ig_post_02",
+            "newsletterUrl": "https://preview.mailerlite.io/forms/2237916/183636905418556876/share?utm_source=instagram&utm_medium=social&utm_campaign=day2_city_systems&utm_content=ig_post_02_newsletter"
+          },
+          "pinterest": [
+            {
+              "contentId": "pin_05",
+              "title": "A City Is a System, Not a Checklist",
+              "linkNote": "product UTM with `utm_source=pinterest&utm_content=pin_05`",
+              "assetPath": "../../day2/content-pack/assets/2026-04-06/pin_05.png",
+              "assetRepoPath": "meridianjournal/day2/content-pack/assets/2026-04-06/pin_05.png"
+            },
+            {
+              "contentId": "pin_06",
+              "title": "How to Read Shanghai Before You Land",
+              "linkNote": "product UTM with `utm_content=pin_06`",
+              "assetPath": "../../day2/content-pack/assets/2026-04-06/pin_06.png",
+              "assetRepoPath": "meridianjournal/day2/content-pack/assets/2026-04-06/pin_06.png"
+            },
+            {
+              "contentId": "pin_07",
+              "title": "Travel Better by Reading Local Logic",
+              "linkNote": "product UTM with `utm_content=pin_07`",
+              "assetPath": "../../day2/content-pack/assets/2026-04-06/pin_07.png",
+              "assetRepoPath": "meridianjournal/day2/content-pack/assets/2026-04-06/pin_07.png"
+            },
+            {
+              "contentId": "pin_08",
+              "title": "Shanghai Playbook for Cultural Travelers",
+              "linkNote": "newsletter UTM with `utm_content=pin_08`",
+              "assetPath": "../../day2/content-pack/assets/2026-04-06/pin_08.png",
+              "assetRepoPath": "meridianjournal/day2/content-pack/assets/2026-04-06/pin_08.png"
+            }
+          ],
+          "threads": {
+            "contentId": "threads_post_02",
+            "title": "A useful travel question:",
+            "text": "A useful travel question:\nWhat system created this place?\nNot just: what should I consume here?\nThat's the lens behind Meridian Journal."
+          },
+          "publishChecklist": [
+            "Publish IG post (`ig_post_02`).",
+            "Publish Pins (`pin_05` to `pin_08`).",
+            "Publish Threads (`threads_post_02`).",
+            "Record all URLs immediately."
+          ]
+        },
+        {
+          "runDate": "2026-04-07",
+          "version": "v2",
+          "coreAngle": "Travel is interpretation, not just consumption.",
+          "sourceDoc": "meridianjournal/day2/content-pack/2026-04-07-social-pack-v2.md",
+          "sourceHref": "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+          "ig": {
+            "contentId": "ig_post_03",
+            "title": "Good trips start before the flight.",
+            "hook": "Good trips start before the flight.",
+            "cta": "Read the Shanghai playbook — link in bio",
+            "slides": [
+              "Good trips start before the flight.",
+              "Pre-trip research changes what you notice on the street.",
+              "In Shanghai, consumption is often social signaling.",
+              "City texture comes from everyday systems, not just flagship stores.",
+              "The more legible a city becomes, the less random your choices feel.",
+              "Read the Shanghai playbook — link in bio"
+            ],
+            "caption": "Meridian Journal is built for travelers who want context, not only coordinates.\nBefore you book your daily route, build a lens:\n- What desire does this place express?\n- What system keeps it alive?\n- What does local behavior reveal?\nThis is how a short trip can still become a deep one.",
+            "hashtags": [],
+            "assetPaths": [
+              "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_01.png",
+              "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_02.png",
+              "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_03.png",
+              "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_04.png",
+              "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_05.png",
+              "../../day2/content-pack/assets/2026-04-07/ig_post_03_slide_06.png"
+            ],
+            "assetRepoPaths": [
+              "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_01.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_02.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_03.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_04.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_05.png",
+              "meridianjournal/day2/content-pack/assets/2026-04-07/ig_post_03_slide_06.png"
+            ],
+            "productUrl": "https://payhip.com/MeridianJournal?utm_source=instagram&utm_medium=social&utm_campaign=day3_interpretive_travel&utm_content=ig_post_03",
+            "newsletterUrl": "https://preview.mailerlite.io/forms/2237916/183636905418556876/share?utm_source=instagram&utm_medium=social&utm_campaign=day3_interpretive_travel&utm_content=ig_post_03_newsletter"
+          },
+          "pinterest": [
+            {
+              "contentId": "pin_09",
+              "title": "Good Trips Start Before the Flight",
+              "linkNote": "product UTM with `utm_source=pinterest&utm_content=pin_09`",
+              "assetPath": "../../day2/content-pack/assets/2026-04-07/pin_09.png",
+              "assetRepoPath": "meridianjournal/day2/content-pack/assets/2026-04-07/pin_09.png"
+            },
+            {
+              "contentId": "pin_10",
+              "title": "How to Build a City Lens Before You Travel",
+              "linkNote": "product UTM with `utm_content=pin_10`",
+              "assetPath": "../../day2/content-pack/assets/2026-04-07/pin_10.png",
+              "assetRepoPath": "meridianjournal/day2/content-pack/assets/2026-04-07/pin_10.png"
+            },
+            {
+              "contentId": "pin_11",
+              "title": "Interpretive Travel in Shanghai",
+              "linkNote": "product UTM with `utm_content=pin_11`",
+              "assetPath": "../../day2/content-pack/assets/2026-04-07/pin_11.png",
+              "assetRepoPath": "meridianjournal/day2/content-pack/assets/2026-04-07/pin_11.png"
+            },
+            {
+              "contentId": "pin_12",
+              "title": "Meridian Journal: Research-Led Travel",
+              "linkNote": "newsletter UTM with `utm_content=pin_12`",
+              "assetPath": "../../day2/content-pack/assets/2026-04-07/pin_12.png",
+              "assetRepoPath": "meridianjournal/day2/content-pack/assets/2026-04-07/pin_12.png"
+            }
+          ],
+          "threads": {
+            "contentId": "threads_post_03",
+            "title": "Travel gets better when you stop chasing spots and start reading systems.",
+            "text": "Travel gets better when you stop chasing spots and start reading systems.\nWhat if your next city trip was guided by interpretation, not checklists?"
+          },
+          "publishChecklist": [
+            "Publish IG post (`ig_post_03`).",
+            "Publish Pins (`pin_09` to `pin_12`).",
+            "Publish Threads (`threads_post_03`).",
+            "Record URLs and timestamps."
+          ]
+        }
+      ]
+    },
+    "distribution": {
+      "manualMode": true,
+      "checklist": [
+        "Publish IG post (`ig_post_03`).",
+        "Publish Pins (`pin_09` to `pin_12`).",
+        "Publish Threads (`threads_post_03`).",
+        "Record URLs and timestamps."
+      ],
+      "rows": [
+        {
+          "contentId": "ig_post_02",
+          "platform": "instagram",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day2_city_systems",
+          "sourceHref": "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "risk"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "pin_05",
+          "platform": "pinterest",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day2_city_systems",
+          "sourceHref": "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "risk"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "pin_06",
+          "platform": "pinterest",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day2_city_systems",
+          "sourceHref": "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "risk"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "pin_07",
+          "platform": "pinterest",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day2_city_systems",
+          "sourceHref": "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "risk"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "pin_08",
+          "platform": "pinterest",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day2_city_systems",
+          "sourceHref": "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "risk"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "threads_post_02",
+          "platform": "threads",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day2_city_systems",
+          "sourceHref": "../../day2/content-pack/2026-04-06-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "risk"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "ig_post_03",
+          "platform": "instagram",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day3_interpretive_travel",
+          "sourceHref": "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "pending"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "pin_09",
+          "platform": "pinterest",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day3_interpretive_travel",
+          "sourceHref": "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "pending"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "pin_10",
+          "platform": "pinterest",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day3_interpretive_travel",
+          "sourceHref": "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "pending"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "pin_11",
+          "platform": "pinterest",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day3_interpretive_travel",
+          "sourceHref": "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "pending"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "pin_12",
+          "platform": "pinterest",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day3_interpretive_travel",
+          "sourceHref": "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "pending"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        },
+        {
+          "contentId": "threads_post_03",
+          "platform": "threads",
+          "status": "risk",
+          "publishUrl": "",
+          "publishTimeLocal": "",
+          "campaign": "day3_interpretive_travel",
+          "sourceHref": "../../day2/content-pack/2026-04-07-social-pack-v2.md",
+          "checkpoints": {
+            "2h": "risk",
+            "24h": "pending"
+          },
+          "riskNotes": [
+            "publish_url 缺失",
+            "publish_time_local 未回填",
+            "当前仍为手动分发"
+          ]
+        }
+      ]
+    },
+    "replay": {
+      "rows": [
+        {
+          "contentId": "ig_post_02",
+          "platform": "instagram",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            }
+          ]
+        },
+        {
+          "contentId": "pin_05",
+          "platform": "pinterest",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            }
+          ]
+        },
+        {
+          "contentId": "pin_06",
+          "platform": "pinterest",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            }
+          ]
+        },
+        {
+          "contentId": "pin_07",
+          "platform": "pinterest",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            }
+          ]
+        },
+        {
+          "contentId": "pin_08",
+          "platform": "pinterest",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            }
+          ]
+        },
+        {
+          "contentId": "threads_post_02",
+          "platform": "threads",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            }
+          ]
+        },
+        {
+          "contentId": "ig_post_03",
+          "platform": "instagram",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "pending",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": ""
+            }
+          ]
+        },
+        {
+          "contentId": "pin_09",
+          "platform": "pinterest",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "pending",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": ""
+            }
+          ]
+        },
+        {
+          "contentId": "pin_10",
+          "platform": "pinterest",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "pending",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": ""
+            }
+          ]
+        },
+        {
+          "contentId": "pin_11",
+          "platform": "pinterest",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "pending",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": ""
+            }
+          ]
+        },
+        {
+          "contentId": "pin_12",
+          "platform": "pinterest",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "pending",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": ""
+            }
+          ]
+        },
+        {
+          "contentId": "threads_post_03",
+          "platform": "threads",
+          "status": "risk",
+          "workflowStage": "REPLAY_READY",
+          "checkpoints": [
+            {
+              "hour": 2,
+              "status": "risk",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": "MISSING_URL"
+            },
+            {
+              "hour": 24,
+              "status": "pending",
+              "publishUrl": "",
+              "impressions": "",
+              "linkClicks": "",
+              "dataQualityFlag": ""
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "confidence": "LOW",
+        "keep": [
+          "保留反常识标题 + systems lens 的解释框架。",
+          "保留 IG / Pinterest / Threads 围绕同一核心角度拆分的内容组织方式。"
+        ],
+        "stop": [
+          "停止在没有 publish_url 的情况下将分发视为完成。",
+          "停止在关键指标缺失时给出高确定性结论。"
+        ],
+        "testNext": [
+          "对比工具型 hook 与解释型 hook 的点击与收藏差异。",
+          "对比 product CTA 与 newsletter CTA 的转化信号。",
+          "对比 IG 封面表达与 Pinterest 标题表达的复用效率。"
+        ],
+        "note": "当前数据仍以风险信号为主，演示时应明确说明：这是“真实数据接入、低可信度回测”的 MVP 状态。"
+      },
+      "confidence": "LOW"
+    }
+  }
+}
